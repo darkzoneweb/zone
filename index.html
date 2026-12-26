@@ -1,0 +1,209 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>DARK ZONE — PS4 Host</title>
+<style>
+  *{box-sizing:border-box;margin:0;padding:0}
+  html,body{background:#000;color:#fff;font-family:system-ui,-apple-system,"Segoe UI",Tahoma,sans-serif;direction:rtl;min-height:100vh}
+  #check{position:fixed;inset:0;background:#000;display:flex;flex-direction:column;align-items:center;justify-content:center;z-index:9999;gap:18px}
+  #check.hide{display:none}
+  .spin{width:42px;height:42px;border:3px solid #222;border-top-color:#fff;border-radius:50%;animation:sp .8s linear infinite}
+  @keyframes sp{to{transform:rotate(360deg)}}
+  .bar{width:220px;height:2px;background:#151515;overflow:hidden}
+  .bar i{display:block;width:40%;height:100%;background:#fff;animation:bar 1s ease-in-out infinite}
+  @keyframes bar{0%{transform:translateX(100%)}100%{transform:translateX(-250%)}}
+  .check-t{font-size:13px;letter-spacing:.25em;color:#777}
+  .wrap{max-width:780px;margin:0 auto;padding:28px 16px 50px}
+  .logo{display:flex;align-items:center;justify-content:center;min-height:70px}
+  .logo img{max-width:190px;max-height:70px;display:block}
+  #logoText{display:none;font-size:30px;font-weight:900;letter-spacing:5px;font-style:italic}
+  #logoText small{display:block;font-size:13px;letter-spacing:9px;font-weight:600;color:#888;font-style:normal;margin-top:-4px}
+  .tag{text-align:center;font-size:11px;color:#666;letter-spacing:.25em;margin:6px 0 26px}
+  .detect{border:1px solid #222;background:#080808;padding:16px;text-align:center;margin-bottom:18px}
+  .detect .v{font-size:24px;font-weight:900;letter-spacing:1px}
+  .detect .s{font-size:12px;color:#888;margin-top:6px;line-height:1.7}
+  .title{font-size:13px;font-weight:800;color:#fff;margin:24px 0 12px;padding-bottom:8px;border-bottom:1px solid #1a1a1a;letter-spacing:.5px}
+  .grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(145px,1fr));gap:10px}
+  .card{border:1px solid #242424;background:#070707;color:#fff;padding:14px 8px;text-align:center;cursor:pointer;transition:.15s;font-family:inherit}
+  .card:hover,.card:active{border-color:#fff;background:#111}
+  .card.mine{border-color:#fff;box-shadow:0 0 0 1px #fff inset}
+  .card .fw{font-size:15px;font-weight:800}
+  .card .nm{font-size:10px;color:#888;margin-top:4px}
+  .card .bd{display:inline-block;margin-top:8px;padding:2px 9px;border:1px solid #333;font-size:9px;font-weight:700;color:#bbb}
+  .card .bd.beta{color:#aaa;border-style:dashed}
+  #status{display:none;border:1px solid #222;background:#070707;padding:16px;margin-top:16px;font-size:13px;line-height:1.8}
+  #status.on{display:block}
+  iframe.hidden-frame{position:fixed;width:1px;height:1px;left:-9999px;top:-9999px;opacity:0;pointer-events:none;border:0}
+  .foot{text-align:center;margin-top:40px;padding-top:22px;border-top:1px solid #1a1a1a;color:#666;font-size:12px}
+  .foot b{display:block;color:#fff;letter-spacing:2px;margin-bottom:6px}
+  .join{display:inline-block;margin-top:16px;padding:12px 28px;border:1px solid #fff;color:#fff;text-decoration:none;font-size:13px;font-weight:800;background:#000}
+  .join:active{background:#fff;color:#000}
+</style>
+</head>
+<body>
+<div id="check">
+  <div class="check-t">DARK ZONE</div>
+  <div class="spin"></div>
+  <div class="bar"><i></i></div>
+  <div class="check-t">جاري فحص الإصدار...</div>
+</div>
+<div class="wrap" id="app" style="display:none">
+  <div class="logo">
+    <img src="logo.png" alt="" onerror="this.style.display='none';document.getElementById('logoText').style.display='block'">
+    <div id="logoText">DARK<small>zone</small></div>
+  </div>
+  <div class="tag">PS4 HOST</div>
+  <div class="detect">
+    <div class="v" id="fw">—</div>
+    <div class="s" id="fws">جاري اكتشاف الإصدار...</div>
+  </div>
+  <div class="title">اختر إصدارك</div>
+  <div class="grid" id="grid"></div>
+  <div id="status"></div>
+  <div class="foot">
+    <b>DARK ZONE</b>
+    © 2026 DARK ZONE — جميع الحقوق محفوظة
+    <br>
+    <a class="join" href="https://discord.gg/AE7JAv6NNZ" target="_blank">انضم إلى ديسكورد</a>
+  </div>
+</div>
+<iframe id="legacyFrame" class="hidden-frame" title=""></iframe>
+<script>
+(function () {
+  var RANGES = [
+    { id: "5.05", label: "5.05 / 5.07", note: "PSFree + Lapse", stable: true },
+    { id: "6.72", label: "6.72", note: "GoldHEN 6.72", stable: true },
+    { id: "7.00-8.52", label: "7.00 — 8.52", note: "PSFree + Lapse", stable: true },
+    { id: "9.00-9.60", label: "9.00 — 9.60", note: "PSFree + Lapse", stable: true },
+    { id: "10.00-11.02", label: "10.00 — 11.02", note: "CSS FontFace", stable: true },
+    { id: "11.50-12.02", label: "11.50 — 12.02", note: "Lapse", stable: true },
+    { id: "12.50-13.00", label: "12.50 — 13.00", note: "Poops", stable: true },
+    { id: "13.02-13.52", label: "13.02 — 13.52", note: "Afterglow", stable: true },
+    { id: "14.00-14.02", label: "14.00 — 14.02", note: "Afterglow", stable: true },
+    { id: "14.04", label: "14.04", note: "AFUNIX + fire_bh", stable: true },
+    { id: "14.05", label: "14.05", note: "scamsploited", stable: false }
+  ];
+  var $ = function (id) { return document.getElementById(id); };
+  var fwEl = $("fw"), fwsEl = $("fws"), gridEl = $("grid"), statusEl = $("status");
+  var checkEl = $("check"), appEl = $("app"), frameEl = $("legacyFrame");
+  var currentFw = null, currentRange = null;
+
+  function parseFw() {
+    var ua = navigator.userAgent || "";
+    var m = ua.match(/PlayStation\s+4[\/ ](\d+)\.(\d+)/i);
+    if (!m) return null;
+    var major = parseInt(m[1], 10), minor = parseInt(m[2], 10);
+    if (isNaN(major) || isNaN(minor)) return null;
+    return { major: major, minor: minor, version: major + "." + (minor < 10 ? "0" + minor : minor) };
+  }
+  function rangeFor(fw) {
+    if (!fw) return null;
+    var M = fw.major, m = fw.minor;
+    if (M === 5 && (m === 5 || m === 7)) return "5.05";
+    if (M === 6 && m === 72) return "6.72";
+    if (M === 7 || M === 8) return "7.00-8.52";
+    if (M === 9 && m >= 0 && m <= 60) return "9.00-9.60";
+    if (M === 10) return "10.00-11.02";
+    if (M === 11 && m <= 2) return "10.00-11.02";
+    if (M === 11 && m >= 50) return "11.50-12.02";
+    if (M === 12 && m <= 2) return "11.50-12.02";
+    if (M === 12 && m >= 50) return "12.50-13.00";
+    if (M === 13 && m === 0) return "12.50-13.00";
+    if (M === 13 && m >= 2 && m <= 52) return "13.02-13.52";
+    if (M === 14 && m >= 0 && m <= 2) return "14.00-14.02";
+    if (M === 14 && m === 4) return "14.04";
+    if (M === 14 && m === 5) return "14.05";
+    return null;
+  }
+  function rangeLabel(id) {
+    var r = RANGES.filter(function (x) { return x.id === id; })[0];
+    return r ? r.label : id;
+  }
+  function rangeStable(id) {
+    var r = RANGES.filter(function (x) { return x.id === id; })[0];
+    return r ? r.stable : false;
+  }
+  function buildGrid() {
+    gridEl.innerHTML = "";
+    RANGES.forEach(function (r) {
+      var b = document.createElement("button");
+      b.type = "button";
+      b.className = "card" + (r.id === currentRange ? " mine" : "");
+      b.innerHTML = '<div class="fw">' + r.label + '</div><div class="nm">' + r.note + '</div><span class="bd' + (r.stable ? "" : " beta") + '">' + (r.stable ? "مستقر" : "تجريبي") + '</span>';
+      b.onclick = function () { run(r.id); };
+      gridEl.appendChild(b);
+    });
+  }
+  function showStatus(html) { statusEl.className = "on"; statusEl.innerHTML = html; }
+  function loadClassic(src, label) {
+    showStatus('<div>جاري تحميل: ' + label + '</div><div style="color:#888;font-size:11px;margin-top:8px">لا تغلق المتصفح</div>');
+    var s = document.createElement("script");
+    s.src = src;
+    s.onload = function () { showStatus('<div>تم تحميل السلسلة.</div><div style="color:#888;font-size:11px;margin-top:8px">انتظر انتهاء التنفيذ</div>'); };
+    s.onerror = function () { showStatus('<div style="color:#fff">فشل تحميل: ' + src + '</div>'); };
+    document.body.appendChild(s);
+  }
+  function run505() { loadClassic("legacy/505/exploit.js", "5.05"); }
+  function run672() {
+    try { localStorage.setItem("cached672", "yes"); } catch (e) {}
+    showStatus('<div>جاري تشغيل 6.72...</div><div style="color:#888;font-size:11px;margin-top:8px">لا تغلق المتصفح</div>');
+    frameEl.src = "legacy/672goldhen/index.html?t=" + Date.now();
+  }
+  function applyParams(range, fw) {
+    var p = new URLSearchParams();
+    p.set("payload", "goldhen");
+    if (range === "14.04") {
+      p.set("h1", "1"); p.set("repl", "1"); p.set("verbose", "1");
+      p.set("slots", "5000000"); p.set("primattempts", "3"); p.set("pro_dmem_manual", "1");
+    }
+    if (fw && fw.version === "9.20") {
+      try {
+        var real = navigator.userAgent;
+        Object.defineProperty(navigator, "userAgent", { value: real.replace("9.20", "9.00"), configurable: true });
+      } catch (e) {}
+    }
+    var qs = p.toString();
+    try { history.replaceState(null, "", location.pathname + "#" + qs); } catch (e) { location.hash = qs; }
+  }
+  function runModern(range, fw) {
+    applyParams(range, fw);
+    showStatus('<div>جاري تشغيل: ' + rangeLabel(range) + '</div><div style="color:#888;font-size:11px;margin-top:8px">لا تغلق المتصفح — قد يعيد الصفحة نفسها</div>');
+    import("./js/jb.js?t=" + Date.now()).catch(function (err) {
+      showStatus('<div style="color:#fff">فشل تحميل js/jb.js</div><div style="color:#888;font-size:11px;margin-top:8px">' + String(err) + '</div>');
+    });
+    var iv = setInterval(function () {
+      if (document.body.classList.contains("done")) { clearInterval(iv); showStatus('<div>تم التهكير بنجاح.</div>'); }
+      else if (document.body.classList.contains("fail")) { clearInterval(iv); showStatus('<div>فشلت المحاولة.</div>'); }
+    }, 1000);
+  }
+  function run(range) {
+    if (!range) return;
+    currentRange = range;
+    buildGrid();
+    if (range === "5.05") return run505();
+    if (range === "6.72") return run672();
+    return runModern(range, currentFw);
+  }
+  function boot() {
+    currentFw = parseFw();
+    if (!currentFw) {
+      fwEl.textContent = "غير معروف";
+      fwsEl.textContent = "افتح الصفحة من متصفح PS4.";
+      buildGrid(); checkEl.classList.add("hide"); appEl.style.display = "block"; return;
+    }
+    fwEl.textContent = currentFw.version;
+    currentRange = rangeFor(currentFw);
+    if (currentRange) {
+      fwsEl.textContent = "الإصدار المناسب: " + rangeLabel(currentRange) + " — " + (rangeStable(currentRange) ? "مستقر" : "تجريبي");
+    } else {
+      fwsEl.textContent = "الإصدار غير مدعوم حالياً.";
+    }
+    buildGrid(); checkEl.classList.add("hide"); appEl.style.display = "block";
+  }
+  setTimeout(boot, 1500);
+})();
+</script>
+</body>
+</html>
