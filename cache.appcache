@@ -1,0 +1,25 @@
+CACHE MANIFEST
+# DarkZone Host v1.0
+
+CACHE:
+index.html
+load.html
+logo.png
+rpc_worker.js
+js/jb.js
+js/core.js
+js/afterglow.js
+js/chain_1405.js
+js/chain_afunix.js
+js/chain_lapse.js
+js/chain_poops.js
+js/chain_psfree.js
+js/i18n.js
+js/int64.js
+bin/goldhen.bin
+bin/hen.bin
+fonts/f1405.ttf
+legacy/style.css
+
+NETWORK:
+*
