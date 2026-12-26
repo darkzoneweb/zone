@@ -9,72 +9,125 @@
   html,body{background:#000;color:#fff;font-family:system-ui,-apple-system,"Segoe UI",Tahoma,sans-serif;direction:rtl;min-height:100vh}
   #check{position:fixed;inset:0;background:#000;display:flex;flex-direction:column;align-items:center;justify-content:center;z-index:9999;gap:18px}
   #check.hide{display:none}
-  .spin{width:42px;height:42px;border:3px solid #222;border-top-color:#fff;border-radius:50%;animation:sp .8s linear infinite}
+  .spin{width:40px;height:40px;border:3px solid #222;border-top-color:#fff;border-radius:50%;animation:sp .7s linear infinite}
   @keyframes sp{to{transform:rotate(360deg)}}
   .bar{width:220px;height:2px;background:#151515;overflow:hidden}
   .bar i{display:block;width:40%;height:100%;background:#fff;animation:bar 1s ease-in-out infinite}
   @keyframes bar{0%{transform:translateX(100%)}100%{transform:translateX(-250%)}}
   .check-t{font-size:13px;letter-spacing:.25em;color:#777}
+  #stats{position:fixed;top:10px;right:10px;z-index:9999;display:flex;gap:8px;background:#070707;border:1px solid #222;padding:6px 10px;font-size:11px;color:#bbb;direction:ltr;font-family:ui-monospace,monospace}
+  #stats span{display:flex;align-items:center;gap:4px}
+  #stats b{color:#fff;font-weight:800}
+  #stats .dot{width:6px;height:6px;border-radius:50%;background:#34c759;display:inline-block}
   .wrap{max-width:780px;margin:0 auto;padding:28px 16px 50px}
   .logo{display:flex;align-items:center;justify-content:center;min-height:70px}
   .logo img{max-width:190px;max-height:70px;display:block}
   #logoText{display:none;font-size:30px;font-weight:900;letter-spacing:5px;font-style:italic}
   #logoText small{display:block;font-size:13px;letter-spacing:9px;font-weight:600;color:#888;font-style:normal;margin-top:-4px}
-  .tag{text-align:center;font-size:11px;color:#666;letter-spacing:.25em;margin:6px 0 26px}
+  .tag{text-align:center;font-size:11px;color:#666;letter-spacing:.25em;margin:6px 0 22px}
   .detect{border:1px solid #222;background:#080808;padding:16px;text-align:center;margin-bottom:18px}
-  .detect .v{font-size:24px;font-weight:900;letter-spacing:1px}
+  .detect .v{font-size:24px;font-weight:900;letter-spacing:1px;color:#fff}
   .detect .s{font-size:12px;color:#888;margin-top:6px;line-height:1.7}
+  .info-btn{display:block;margin:12px auto 0;padding:7px 16px;border:1px solid #333;background:#000;color:#fff;font-family:inherit;font-size:12px;font-weight:700;cursor:pointer}
+  .info-btn:active{background:#fff;color:#000}
+  #infoBox{display:none;border:1px solid #222;background:#070707;padding:14px 16px;margin-bottom:16px;font-size:13px;line-height:1.9;color:#bbb}
+  #infoBox b{color:#fff}
+  #infoBox .sub{color:#777;font-size:11px;margin-top:6px}
   .title{font-size:13px;font-weight:800;color:#fff;margin:24px 0 12px;padding-bottom:8px;border-bottom:1px solid #1a1a1a;letter-spacing:.5px}
   .grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(145px,1fr));gap:10px}
-  .card{border:1px solid #242424;background:#070707;color:#fff;padding:14px 8px;text-align:center;cursor:pointer;transition:.15s;font-family:inherit}
+  .card{border:1px solid #242424;background:#070707;color:#fff;padding:14px 8px;text-align:center;cursor:pointer;font-family:inherit;transition:.15s}
   .card:hover,.card:active{border-color:#fff;background:#111}
   .card.mine{border-color:#fff;box-shadow:0 0 0 1px #fff inset}
-  .card .fw{font-size:15px;font-weight:800}
+  .card .fw{font-size:15px;font-weight:800;color:#fff}
   .card .nm{font-size:10px;color:#888;margin-top:4px}
   .card .bd{display:inline-block;margin-top:8px;padding:2px 9px;border:1px solid #333;font-size:9px;font-weight:700;color:#bbb}
   .card .bd.beta{color:#aaa;border-style:dashed}
   #status{display:none;border:1px solid #222;background:#070707;padding:16px;margin-top:16px;font-size:13px;line-height:1.8}
   #status.on{display:block}
+  #status .sub{color:#888;font-size:11px;margin-top:8px}
+  #status .btn{display:inline-block;margin-top:12px;padding:9px 16px;border:1px solid #fff;background:#000;color:#fff;font-family:inherit;font-size:12px;font-weight:800;cursor:pointer}
+  #status .btn:active{background:#fff;color:#000}
   iframe.hidden-frame{position:fixed;width:1px;height:1px;left:-9999px;top:-9999px;opacity:0;pointer-events:none;border:0}
   .foot{text-align:center;margin-top:40px;padding-top:22px;border-top:1px solid #1a1a1a;color:#666;font-size:12px}
   .foot b{display:block;color:#fff;letter-spacing:2px;margin-bottom:6px}
-  .join{display:inline-block;margin-top:16px;padding:12px 28px;border:1px solid #fff;color:#fff;text-decoration:none;font-size:13px;font-weight:800;background:#000}
+  .foot .url{display:block;color:#bbb;font-family:ui-monospace,monospace;font-size:11px;margin:8px 0;direction:ltr}
+  .join{display:inline-block;margin-top:10px;padding:11px 26px;border:1px solid #fff;color:#fff;text-decoration:none;font-size:13px;font-weight:800;background:#000}
   .join:active{background:#fff;color:#000}
 </style>
 </head>
 <body>
+
 <div id="check">
   <div class="check-t">DARK ZONE</div>
   <div class="spin"></div>
   <div class="bar"><i></i></div>
   <div class="check-t">جاري فحص الإصدار...</div>
 </div>
+
+<div id="stats">
+  <span>👁 <b id="stVisits">--</b></span>
+  <span>⚡ <b id="stTried">--</b></span>
+  <span>▶ <b id="stLoaded">--</b></span>
+  <span><i class="dot"></i> <b id="stOnline">--</b></span>
+</div>
+
 <div class="wrap" id="app" style="display:none">
   <div class="logo">
     <img src="logo.png" alt="" onerror="this.style.display='none';document.getElementById('logoText').style.display='block'">
     <div id="logoText">DARK<small>zone</small></div>
   </div>
   <div class="tag">PS4 HOST</div>
+
   <div class="detect">
     <div class="v" id="fw">—</div>
     <div class="s" id="fws">جاري اكتشاف الإصدار...</div>
+    <button class="info-btn" id="infoBtn" onclick="toggleInfo()">تعليمات</button>
   </div>
+
+  <div id="infoBox">
+    <div><b>طريقة الاستخدام:</b></div>
+    <div>1. افتح الرابط من متصفح PS4.</div>
+    <div>2. انتظر التشيكر يكتشف إصدارك.</div>
+    <div>3. اضغط بطاقة إصدارك.</div>
+    <div>4. انتظر — لا تغلق المتصفح.</div>
+    <div class="sub">إذا ظهرت رسالة "فشل" أو "تعذر الاتصال": امسح كاش المتصفح وأعد المحاولة.</div>
+    <div style="margin-top:12px"><b>14.05 (تجريبي):</b></div>
+    <div>• إذا طفى الجهاز فجأة = طبيعي، أعد تشغيله وحاول.</div>
+    <div>• إذا ظهرت "الذاكرة ممتلئة": امسح كاش المتصفح (OPTIONS → Settings → Clear Cache) ثم أعد المحاولة.</div>
+    <div>• محاولة واحدة لكل إقلاع — لا تكرر بدون إطفاء كامل.</div>
+    <div>• قد يحتاج عدة محاولات — هذا طبيعي.</div>
+    <div style="margin-top:12px"><b>14.04:</b></div>
+    <div>• HEN 2.2.0 / GoldHEN 2.4b19 — محاولة واحدة لكل إقلاع.</div>
+    <div>• إذا فشل: أعد تشغيل الجهاز وجرب مرة ثانية.</div>
+    <div style="margin-top:12px"><b>ملاحظات عامة:</b></div>
+    <div>• لا تحدّث إذا كان إصدارك مدعوم.</div>
+    <div>• عطّل التحديثات التلقائية.</div>
+    <div>• لا تستخدم أكثر من محاولة بدون إعادة تشغيل إذا فشل.</div>
+    <div class="sub">14.05 يعتمد على سلسلة TakeOffOxy/Meridian عبر mansoor0x/exlpo — ليس استغلالاً مستقلاً بالكامل.</div>
+  </div>
+
   <div class="title">اختر إصدارك</div>
   <div class="grid" id="grid"></div>
+
   <div id="status"></div>
+
   <div class="foot">
     <b>DARK ZONE</b>
     © 2026 DARK ZONE — جميع الحقوق محفوظة
-    <br>
+    <span class="url">https://darkzoneweb.github.io/zone/</span>
     <a class="join" href="https://discord.gg/AE7JAv6NNZ" target="_blank">انضم إلى ديسكورد</a>
   </div>
 </div>
+
 <iframe id="legacyFrame" class="hidden-frame" title=""></iframe>
+
 <script>
 (function () {
+  "use strict";
+
   var RANGES = [
-    { id: "5.05", label: "5.05 / 5.07", note: "PSFree + Lapse", stable: true },
-    { id: "6.72", label: "6.72", note: "GoldHEN 6.72", stable: true },
+    { id: "5.05", label: "5.05 / 5.07", note: "Legacy 5.05", stable: true, special: "505" },
+    { id: "6.72", label: "6.72", note: "Legacy 6.72", stable: true, special: "672" },
     { id: "7.00-8.52", label: "7.00 — 8.52", note: "PSFree + Lapse", stable: true },
     { id: "9.00-9.60", label: "9.00 — 9.60", note: "PSFree + Lapse", stable: true },
     { id: "10.00-11.02", label: "10.00 — 11.02", note: "CSS FontFace", stable: true },
@@ -83,12 +136,47 @@
     { id: "13.02-13.52", label: "13.02 — 13.52", note: "Afterglow", stable: true },
     { id: "14.00-14.02", label: "14.00 — 14.02", note: "Afterglow", stable: true },
     { id: "14.04", label: "14.04", note: "AFUNIX + fire_bh", stable: true },
-    { id: "14.05", label: "14.05", note: "scamsploited", stable: false }
+    { id: "14.05", label: "14.05", note: "exlpo / GoldHEN 2.4b19.2", stable: false }
   ];
+
   var $ = function (id) { return document.getElementById(id); };
   var fwEl = $("fw"), fwsEl = $("fws"), gridEl = $("grid"), statusEl = $("status");
   var checkEl = $("check"), appEl = $("app"), frameEl = $("legacyFrame");
-  var currentFw = null, currentRange = null;
+  var currentFw = null, currentRange = null, lastChain = null;
+
+  var API = "https://api.counterapi.dev/v1/darkzoneweb/";
+  var C = { visits: "visits", tried: "tried", loaded: "loaded", online: "online" };
+
+  function api(name, action) {
+    var url = API + name + "/" + (action || "");
+    return fetch(url, { cache: "no-store" }).then(function (r) {
+      if (!r.ok) throw new Error("http " + r.status);
+      return r.json();
+    });
+  }
+  function bump(name) { try { api(name, "up").catch(function () {}); } catch (e) {} }
+  function getCount(name) {
+    return api(name, "").then(function (d) {
+      if (d && typeof d.count === "number") return d.count;
+      if (d && typeof d.value === "number") return d.value;
+      return 0;
+    }).catch(function () { return null; });
+  }
+  function showStats() {
+    Promise.all([getCount(C.visits), getCount(C.tried), getCount(C.loaded), getCount(C.online)])
+      .then(function (r) {
+        $("stVisits").textContent = r[0] == null ? "--" : r[0];
+        $("stTried").textContent = r[1] == null ? "--" : r[1];
+        $("stLoaded").textContent = r[2] == null ? "--" : r[2];
+        $("stOnline").textContent = r[3] == null ? "--" : r[3];
+      });
+  }
+  function onlineUp() { try { api(C.online, "up").catch(function () {}); } catch (e) {} }
+  function onlineDown() {
+    try {
+      fetch(API + C.online + "/down", { keepalive: true, cache: "no-store" }).catch(function () {});
+    } catch (e) {}
+  }
 
   function parseFw() {
     var ua = navigator.userAgent || "";
@@ -98,6 +186,7 @@
     if (isNaN(major) || isNaN(minor)) return null;
     return { major: major, minor: minor, version: major + "." + (minor < 10 ? "0" + minor : minor) };
   }
+
   function rangeFor(fw) {
     if (!fw) return null;
     var M = fw.major, m = fw.minor;
@@ -106,92 +195,219 @@
     if (M === 7 || M === 8) return "7.00-8.52";
     if (M === 9 && m >= 0 && m <= 60) return "9.00-9.60";
     if (M === 10) return "10.00-11.02";
-    if (M === 11 && m <= 2) return "10.00-11.02";
-    if (M === 11 && m >= 50) return "11.50-12.02";
-    if (M === 12 && m <= 2) return "11.50-12.02";
-    if (M === 12 && m >= 50) return "12.50-13.00";
-    if (M === 13 && m === 0) return "12.50-13.00";
-    if (M === 13 && m >= 2 && m <= 52) return "13.02-13.52";
-    if (M === 14 && m >= 0 && m <= 2) return "14.00-14.02";
-    if (M === 14 && m === 4) return "14.04";
-    if (M === 14 && m === 5) return "14.05";
+    if (M === 11) {
+      if (m <= 2) return "10.00-11.02";
+      if (m >= 50) return "11.50-12.02";
+      return null;
+    }
+    if (M === 12) {
+      if (m <= 2) return "11.50-12.02";
+      if (m >= 50) return "12.50-13.00";
+      return null;
+    }
+    if (M === 13) {
+      if (m === 0) return "12.50-13.00";
+      if (m >= 2 && m <= 52) return "13.02-13.52";
+      return null;
+    }
+    if (M === 14) {
+      if (m >= 0 && m <= 2) return "14.00-14.02";
+      if (m === 4) return "14.04";
+      if (m === 5) return "14.05";
+      return null;
+    }
     return null;
   }
-  function rangeLabel(id) {
-    var r = RANGES.filter(function (x) { return x.id === id; })[0];
-    return r ? r.label : id;
+
+  function getRange(id) {
+    for (var i = 0; i < RANGES.length; i++) if (RANGES[i].id === id) return RANGES[i];
+    return null;
   }
-  function rangeStable(id) {
-    var r = RANGES.filter(function (x) { return x.id === id; })[0];
-    return r ? r.stable : false;
-  }
+  function rangeLabel(id) { var r = getRange(id); return r ? r.label : id; }
+  function rangeStable(id) { var r = getRange(id); return r ? r.stable : false; }
+
   function buildGrid() {
     gridEl.innerHTML = "";
-    RANGES.forEach(function (r) {
-      var b = document.createElement("button");
-      b.type = "button";
-      b.className = "card" + (r.id === currentRange ? " mine" : "");
-      b.innerHTML = '<div class="fw">' + r.label + '</div><div class="nm">' + r.note + '</div><span class="bd' + (r.stable ? "" : " beta") + '">' + (r.stable ? "مستقر" : "تجريبي") + '</span>';
-      b.onclick = function () { run(r.id); };
-      gridEl.appendChild(b);
+    for (var i = 0; i < RANGES.length; i++) {
+      (function (r) {
+        var b = document.createElement("button");
+        b.type = "button";
+        b.className = "card" + (r.id === currentRange ? " mine" : "");
+        b.innerHTML =
+          '<div class="fw">' + r.label + '</div>' +
+          '<div class="nm">' + r.note + '</div>' +
+          '<span class="bd' + (r.stable ? "" : " beta") + '">' + (r.stable ? "مستقر" : "تجريبي") + '</span>';
+        b.onclick = function () { run(r); };
+        gridEl.appendChild(b);
+      })(RANGES[i]);
+    }
+  }
+
+  function showStatus(html) { statusEl.className = "on"; statusEl.innerHTML = html; }
+
+  function fetchWithTimeout(url, opts, ms) {
+    return new Promise(function (resolve, reject) {
+      var timer = setTimeout(function () { reject(new Error("timeout")); }, ms);
+      fetch(url, opts).then(function (res) { clearTimeout(timer); resolve(res); },
+        function (err) { clearTimeout(timer); reject(err); });
     });
   }
-  function showStatus(html) { statusEl.className = "on"; statusEl.innerHTML = html; }
-  function loadClassic(src, label) {
-    showStatus('<div>جاري تحميل: ' + label + '</div><div style="color:#888;font-size:11px;margin-top:8px">لا تغلق المتصفح</div>');
+
+  function preflight(r, cb) {
+    var entry;
+    if (r.special === "505") entry = "legacy/505/exploit.js";
+    else if (r.special === "672") entry = "legacy/672goldhen/index.html";
+    else entry = "js/jb.js";
+
+    var done = false;
+    function finish(ok) { if (done) return; done = true; cb(ok, entry); }
+
+    try {
+      fetchWithTimeout(entry, { method: "HEAD", cache: "no-store" }, 2500)
+        .then(function (res) {
+          if (res && res.ok) return finish(true);
+          return tryGet();
+        }).catch(function () { tryGet(); });
+    } catch (e) { tryGet(); }
+
+    function tryGet() {
+      try {
+        fetchWithTimeout(entry, { method: "GET", cache: "no-store", headers: { "Range": "bytes=0-0" } }, 2500)
+          .then(function (res) { finish(res && (res.ok || res.status === 206)); })
+          .catch(function () { finish(false); });
+      } catch (e) { finish(false); }
+    }
+  }
+
+  function loadClassic(url, label) {
+    showStatus('<div>جاري تحميل سلسلة ' + label + '...</div><div class="sub">لا تغلق المتصفح</div>');
     var s = document.createElement("script");
-    s.src = src;
-    s.onload = function () { showStatus('<div>تم تحميل السلسلة.</div><div style="color:#888;font-size:11px;margin-top:8px">انتظر انتهاء التنفيذ</div>'); };
-    s.onerror = function () { showStatus('<div style="color:#fff">فشل تحميل: ' + src + '</div>'); };
+    s.src = url + "?t=" + Date.now();
+    s.onload = function () {
+      bump(C.loaded);
+      showStatus('<div>تم تحميل سلسلة ' + label + '.</div><div class="sub">انتظر انتهاء التنفيذ.</div>');
+    };
+    s.onerror = function () {
+      showStatus('<div>فشل تحميل السلسلة.</div><div class="sub">امسح كاش المتصفح وأعد المحاولة.</div>');
+    };
     document.body.appendChild(s);
   }
-  function run505() { loadClassic("legacy/505/exploit.js", "5.05"); }
-  function run672() {
-    try { localStorage.setItem("cached672", "yes"); } catch (e) {}
-    showStatus('<div>جاري تشغيل 6.72...</div><div style="color:#888;font-size:11px;margin-top:8px">لا تغلق المتصفح</div>');
-    frameEl.src = "legacy/672goldhen/index.html?t=" + Date.now();
+
+  function loadIframe(url, label) {
+    lastChain = url;
+    showStatus('<div>جاري تشغيل ' + label + '...</div><div class="sub">لا تغلق المتصفح — إذا طفى الجهاز هذا طبيعي.</div>');
+    frameEl.onload = function () {
+      bump(C.loaded);
+      showStatus(
+        '<div>تم تحميل سلسلة ' + label + '.</div>' +
+        '<div class="sub">إذا لم يبدأ التهكير، اضغط إعادة المحاولة.</div>' +
+        '<button class="btn" onclick="retryChain()">إعادة المحاولة</button>'
+      );
+    };
+    frameEl.src = url + (url.indexOf("?") >= 0 ? "&" : "?") + "t=" + Date.now();
   }
+
+  window.retryChain = function () {
+    if (!lastChain) return;
+    loadIframe(lastChain, "السلسلة");
+  };
+
   function applyParams(range, fw) {
     var p = new URLSearchParams();
     p.set("payload", "goldhen");
     if (range === "14.04") {
-      p.set("h1", "1"); p.set("repl", "1"); p.set("verbose", "1");
-      p.set("slots", "5000000"); p.set("primattempts", "3"); p.set("pro_dmem_manual", "1");
+      p.set("h1", "1");
+      p.set("repl", "1");
+      p.set("verbose", "1");
+      p.set("slots", "5000000");
+      p.set("primattempts", "3");
+      p.set("pro_dmem_manual", "1");
     }
     if (fw && fw.version === "9.20") {
       try {
         var real = navigator.userAgent;
-        Object.defineProperty(navigator, "userAgent", { value: real.replace("9.20", "9.00"), configurable: true });
+        Object.defineProperty(navigator, "userAgent", {
+          value: real.replace("9.20", "9.00"),
+          configurable: true
+        });
       } catch (e) {}
     }
     var qs = p.toString();
-    try { history.replaceState(null, "", location.pathname + "#" + qs); } catch (e) { location.hash = qs; }
+    try { history.replaceState(null, "", location.pathname + "#" + qs); }
+    catch (e) { location.hash = qs; }
   }
-  function runModern(range, fw) {
-    applyParams(range, fw);
-    showStatus('<div>جاري تشغيل: ' + rangeLabel(range) + '</div><div style="color:#888;font-size:11px;margin-top:8px">لا تغلق المتصفح — قد يعيد الصفحة نفسها</div>');
-    import("./js/jb.js?t=" + Date.now()).catch(function (err) {
-      showStatus('<div style="color:#fff">فشل تحميل js/jb.js</div><div style="color:#888;font-size:11px;margin-top:8px">' + String(err) + '</div>');
-    });
-    var iv = setInterval(function () {
-      if (document.body.classList.contains("done")) { clearInterval(iv); showStatus('<div>تم التهكير بنجاح.</div>'); }
-      else if (document.body.classList.contains("fail")) { clearInterval(iv); showStatus('<div>فشلت المحاولة.</div>'); }
-    }, 1000);
+
+  function runModern(range) {
+    applyParams(range, currentFw);
+    var tries = 0, max = (range === "14.05") ? 4 : 2;
+
+    function attempt() {
+      tries++;
+      showStatus(
+        '<div>جاري التشغيل: ' + rangeLabel(range) + ' (' + tries + '/' + max + ')</div>' +
+        '<div class="sub">لا تغلق المتصفح — إذا طفى الجهاز هذا طبيعي. إذا ظهرت "الذاكرة ممتلئة" امسح الكاش.</div>'
+      );
+      import("./js/jb.js?t=" + Date.now() + "&try=" + tries).catch(function () {
+        showStatus('<div>فشل تحميل js/jb.js</div><div class="sub">امسح كاش المتصفح وأعد المحاولة.</div>');
+      });
+      var iv = setInterval(function () {
+        if (document.body.classList.contains("done")) {
+          clearInterval(iv);
+          bump(C.loaded);
+          showStatus('<div>تم التهكير بنجاح.</div>');
+        } else if (document.body.classList.contains("fail")) {
+          clearInterval(iv);
+          if (tries < max) {
+            showStatus('<div>فشلت المحاولة — إعادة المحاولة...</div>');
+            setTimeout(attempt, 2000);
+          } else {
+            showStatus(
+              '<div>فشلت المحاولة.</div>' +
+              '<div class="sub">أعد تشغيل الجهاز (إطفاء كامل) ثم حاول مرة ثانية. امسح الكاش إذا ظهرت "الذاكرة ممتلئة".</div>'
+            );
+          }
+        }
+      }, 1000);
+    }
+    attempt();
   }
-  function run(range) {
-    if (!range) return;
-    currentRange = range;
+
+  function run(r) {
+    if (!r) return;
+    currentRange = r.id;
     buildGrid();
-    if (range === "5.05") return run505();
-    if (range === "6.72") return run672();
-    return runModern(range, currentFw);
+    bump(C.tried);
+
+    showStatus('<div>فحص الملفات...</div><div class="sub">جاري التحقق من سلامة السلسلة.</div>');
+
+    preflight(r, function (ok, entry) {
+      if (!ok) {
+        showStatus(
+          '<div>الملف غير موجود أو تالف: ' + entry + '</div>' +
+          '<div class="sub">امسح كاش المتصفح وأعد المحاولة. إذا استمرت المشكلة تأكد من رفع المجلد المطلوب.</div>'
+        );
+        return;
+      }
+      if (r.special === "505") return loadClassic("legacy/505/exploit.js", "5.05");
+      if (r.special === "672") return loadIframe("legacy/672goldhen/index.html", "6.72");
+      runModern(r.id);
+    });
   }
+
+  window.toggleInfo = function () {
+    var b = document.getElementById("infoBox");
+    b.style.display = b.style.display === "block" ? "none" : "block";
+  };
+
   function boot() {
     currentFw = parseFw();
     if (!currentFw) {
       fwEl.textContent = "غير معروف";
-      fwsEl.textContent = "افتح الصفحة من متصفح PS4.";
-      buildGrid(); checkEl.classList.add("hide"); appEl.style.display = "block"; return;
+      fwsEl.textContent = "افتح الصفحة من متصفح PS4 لاكتشاف الإصدار.";
+      buildGrid();
+      checkEl.classList.add("hide");
+      appEl.style.display = "block";
+      return;
     }
     fwEl.textContent = currentFw.version;
     currentRange = rangeFor(currentFw);
@@ -200,9 +416,17 @@
     } else {
       fwsEl.textContent = "الإصدار غير مدعوم حالياً.";
     }
-    buildGrid(); checkEl.classList.add("hide"); appEl.style.display = "block";
+    buildGrid();
+    checkEl.classList.add("hide");
+    appEl.style.display = "block";
+    onlineUp();
+    bump(C.visits);
+    showStats();
+    setInterval(showStats, 15000);
   }
-  setTimeout(boot, 1500);
+
+  window.addEventListener("pagehide", function () { onlineDown(); });
+  setTimeout(boot, 300);
 })();
 </script>
 </body>
