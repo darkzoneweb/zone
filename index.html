@@ -49,6 +49,7 @@
   #status .sub{color:#888;font-size:11px;margin-top:8px}
   #status .btn{display:inline-block;margin-top:12px;padding:9px 16px;border:1px solid #fff;background:#000;color:#fff;font-family:inherit;font-size:12px;font-weight:800;cursor:pointer;margin-right:6px;margin-bottom:6px}
   #status .btn:active{background:#fff;color:#000}
+  #status .log{background:#000;border:1px solid #1a1a1a;padding:10px;margin-top:12px;font-family:ui-monospace,monospace;font-size:11px;color:#8a7aa8;max-height:200px;overflow-y:auto;white-space:pre-wrap;direction:ltr;text-align:left}
   iframe.hidden-frame{position:fixed;width:1px;height:1px;left:-9999px;top:-9999px;opacity:0;pointer-events:none;border:0}
   .foot{text-align:center;margin-top:40px;padding-top:22px;border-top:1px solid #1a1a1a;color:#666;font-size:12px}
   .foot b{display:block;color:#fff;letter-spacing:2px;margin-bottom:6px}
@@ -181,60 +182,66 @@
 
   var CHAINS = {
     "4.50-5.07": [
-      { name: "WebKitty (BPF Double Free)", url: "https://arabpixel.github.io/WebKitty/", type: "iframe", stable: true },
-      { name: "X-F1REBALL-X", url: "https://x-f1reball-x.github.io/ps4-jb/", type: "iframe", stable: true }
+      { name: "WebKitty (BPF Double Free)", url: "https://arabpixel.github.io/WebKitty/", source: "ArabPixel/WebKitty", type: "iframe", stable: true },
+      { name: "GamerHackRev", url: "https://melodious-nub.github.io/GamerHackRev/all/", source: "GamerHackRev", type: "iframe", stable: true }
     ],
     "5.05": [
-      { name: "WebKitty", url: "https://arabpixel.github.io/WebKitty/", type: "iframe", stable: true },
-      { name: "GamerHack 5.05", url: "https://gamerhack.github.io/505/", type: "iframe", stable: true }
+      { name: "GamerHackRev", url: "https://melodious-nub.github.io/GamerHackRev/all/", source: "GamerHackRev", type: "iframe", stable: true },
+      { name: "WebKitty", url: "https://arabpixel.github.io/WebKitty/", source: "ArabPixel/WebKitty", type: "iframe", stable: true },
+      { name: "GamerHack 5.05", url: "https://gamerhack.github.io/505/", source: "GamerHack", type: "iframe", stable: true }
     ],
     "6.70-6.72": [
-      { name: "WebKitty (Bad Hoist)", url: "https://arabpixel.github.io/WebKitty/", type: "iframe", stable: true },
-      { name: "GamerHack 6.72", url: "https://gamerhack.github.io/672/", type: "iframe", stable: true }
+      { name: "WebKitty (Bad Hoist)", url: "https://arabpixel.github.io/WebKitty/", source: "ArabPixel/WebKitty", type: "iframe", stable: true },
+      { name: "GamerHackRev", url: "https://melodious-nub.github.io/GamerHackRev/all/", source: "GamerHackRev", type: "iframe", stable: true }
     ],
     "6.72": [
-      { name: "GamerHack 6.72", url: "legacy/672goldhen/index.html", type: "iframe", stable: true },
-      { name: "WebKitty 6.72", url: "https://arabpixel.github.io/WebKitty/", type: "iframe", stable: true }
+      { name: "GamerHackRev", url: "https://melodious-nub.github.io/GamerHackRev/all/", source: "GamerHackRev", type: "iframe", stable: true },
+      { name: "WebKitty 6.72", url: "https://arabpixel.github.io/WebKitty/", source: "ArabPixel/WebKitty", type: "iframe", stable: true }
     ],
     "7.00-8.52": [
-      { name: "WebKitty (PSFree+Lapse)", url: "https://arabpixel.github.io/WebKitty/", type: "iframe", stable: true },
-      { name: "GamerHack g2all", url: "https://gamerhack.github.io/g2all/", type: "iframe", stable: true },
-      { name: "X-F1REBALL-X", url: "https://x-f1reball-x.github.io/ps4-jb/", type: "iframe", stable: true }
+      { name: "GamerHackRev", url: "https://melodious-nub.github.io/GamerHackRev/all/", source: "GamerHackRev", type: "iframe", stable: true },
+      { name: "WebKitty (PSFree+Lapse)", url: "https://arabpixel.github.io/WebKitty/", source: "ArabPixel/WebKitty", type: "iframe", stable: true },
+      { name: "GamerHack g2all", url: "https://gamerhack.github.io/g2all/", source: "GamerHack", type: "iframe", stable: true }
     ],
     "9.00-9.60": [
-      { name: "X-F1REBALL-X (Wobkot+Afterglow)", url: "https://x-f1reball-x.github.io/ps4-jb/", type: "iframe", stable: true },
-      { name: "WebKitty", url: "https://arabpixel.github.io/WebKitty/", type: "iframe", stable: true },
-      { name: "GamerHack 9.00", url: "https://gamerhack.github.io/900v3/", type: "iframe", stable: true }
+      { name: "X-F1REBALL-X (Wobkot+Afterglow)", url: "https://x-f1reball-x.github.io/ps4-jb/", source: "X-F1REBALL-X", type: "iframe", stable: true },
+      { name: "WebKitty", url: "https://arabpixel.github.io/WebKitty/", source: "ArabPixel/WebKitty", type: "iframe", stable: true },
+      { name: "GamerHack 9.00", url: "https://gamerhack.github.io/900v3/", source: "GamerHack", type: "iframe", stable: true }
     ],
     "10.00-11.02": [
-      { name: "X-F1REBALL-X", url: "https://x-f1reball-x.github.io/ps4-jb/", type: "iframe", stable: true },
-      { name: "WebKitty (CSSFontFace+Lapse)", url: "https://arabpixel.github.io/WebKitty/", type: "iframe", stable: true },
-      { name: "GamerHack g2all", url: "https://gamerhack.github.io/g2all/", type: "iframe", stable: true }
+      { name: "X-F1REBALL-X", url: "https://x-f1reball-x.github.io/ps4-jb/", source: "X-F1REBALL-X", type: "iframe", stable: true },
+      { name: "WebKitty (CSSFontFace+Lapse)", url: "https://arabpixel.github.io/WebKitty/", source: "ArabPixel/WebKitty", type: "iframe", stable: true },
+      { name: "GamerHackRev", url: "https://melodious-nub.github.io/GamerHackRev/all/", source: "GamerHackRev", type: "iframe", stable: true }
     ],
     "11.50-12.02": [
-      { name: "X-F1REBALL-X", url: "https://x-f1reball-x.github.io/ps4-jb/", type: "iframe", stable: true },
-      { name: "WebKitty (Wobkot+Lapse)", url: "https://arabpixel.github.io/WebKitty/", type: "iframe", stable: true }
+      { name: "X-F1REBALL-X", url: "https://x-f1reball-x.github.io/ps4-jb/", source: "X-F1REBALL-X", type: "iframe", stable: true },
+      { name: "WebKitty (Wobkot+Lapse)", url: "https://arabpixel.github.io/WebKitty/", source: "ArabPixel/WebKitty", type: "iframe", stable: true }
     ],
     "12.50-13.00": [
-      { name: "X-F1REBALL-X", url: "https://x-f1reball-x.github.io/ps4-jb/", type: "iframe", stable: true },
-      { name: "WebKitty (Slopkit+Netctrl)", url: "https://arabpixel.github.io/WebKitty/", type: "iframe", stable: true }
+      { name: "X-F1REBALL-X", url: "https://x-f1reball-x.github.io/ps4-jb/", source: "X-F1REBALL-X", type: "iframe", stable: true },
+      { name: "WebKitty (Slopkit+Netctrl)", url: "https://arabpixel.github.io/WebKitty/", source: "ArabPixel/WebKitty", type: "iframe", stable: true }
     ],
     "13.02-13.52": [
-      { name: "X-F1REBALL-X", url: "https://x-f1reball-x.github.io/ps4-jb/", type: "iframe", stable: true },
-      { name: "WebKitty (Slopkit+Relapse)", url: "https://arabpixel.github.io/WebKitty/", type: "iframe", stable: true }
+      { name: "X-F1REBALL-X", url: "https://x-f1reball-x.github.io/ps4-jb/", source: "X-F1REBALL-X", type: "iframe", stable: true },
+      { name: "WebKitty (Slopkit+Relapse)", url: "https://arabpixel.github.io/WebKitty/", source: "ArabPixel/WebKitty", type: "iframe", stable: true }
     ],
     "14.00-14.02": [
-      { name: "X-F1REBALL-X (Afterglow)", url: "https://x-f1reball-x.github.io/ps4-jb/", type: "iframe", stable: true },
-      { name: "WebKitty (Slopkit+Afterglow)", url: "https://arabpixel.github.io/WebKitty/", type: "iframe", stable: true },
-      { name: "GamerHack g2all", url: "https://gamerhack.github.io/g2all/", type: "iframe", stable: true }
+      { name: "X-F1REBALL-X (Afterglow)", url: "https://x-f1reball-x.github.io/ps4-jb/", source: "X-F1REBALL-X", type: "iframe", stable: true },
+      { name: "WebKitty (Slopkit+Afterglow)", url: "https://arabpixel.github.io/WebKitty/", source: "ArabPixel/WebKitty", type: "iframe", stable: true },
+      { name: "GamerHack g2all", url: "https://gamerhack.github.io/g2all/", source: "GamerHack", type: "iframe", stable: true }
     ],
     "14.04": [
-      { name: "X-F1REBALL-X (SaudiDos)", url: "https://x-f1reball-x.github.io/ps4-jb/", type: "iframe", stable: true },
-      { name: "WebKitty (Slopkit+Blackpool)", url: "https://arabpixel.github.io/WebKitty/", type: "iframe", stable: true }
+      { name: "X-F1REBALL-X (SaudiDos)", url: "https://x-f1reball-x.github.io/ps4-jb/", source: "X-F1REBALL-X / SaudiDos", type: "iframe", stable: true },
+      { name: "WebKitty (Slopkit+Blackpool)", url: "https://arabpixel.github.io/WebKitty/", source: "ArabPixel/WebKitty", type: "iframe", stable: true },
+      { name: "1404hen (Hykaya_ps4)", url: "https://1350-webkit-test.vercel.app/jb.html", source: "Hykaya_ps4 / Mansour", type: "iframe", stable: true },
+      { name: "Karo Host", url: "https://kar0218.github.io/", source: "Karo Host", type: "iframe", stable: true }
     ],
     "14.05": [
-      { name: "X-F1REBALL-X (GoldHEN v2.4b19.3)", url: "https://x-f1reball-x.github.io/ps4-jb/", type: "iframe", stable: false },
-      { name: "WebKitty (HEN Payload Loader)", url: "https://arabpixel.github.io/WebKitty/", type: "iframe", stable: false }
+      { name: "X-F1REBALL-X (GoldHEN v2.4b19.3)", url: "https://x-f1reball-x.github.io/ps4-jb/", source: "X-F1REBALL-X", type: "iframe", stable: false },
+      { name: "AmoSony (shehaelek)", url: "https://shehaelek-dotcom.github.io/amosony1405/", source: "AmoSony / shehaelek-dotcom", type: "iframe", stable: false },
+      { name: "WebKitty (HEN Payload Loader)", url: "https://arabpixel.github.io/WebKitty/", source: "ArabPixel/WebKitty", type: "iframe", stable: false },
+      { name: "mansoor0x/exlpo", url: "https://mansoor0x.github.io/exlpo/", source: "mansoor0x/exlpo", type: "iframe", stable: false },
+      { name: "Hykaya_ps4 (1405)", url: "https://1350-webkit-test.vercel.app/jb.html", source: "Hykaya_ps4", type: "iframe", stable: false }
     ]
   };
 
@@ -309,32 +316,30 @@
 
   function runChain(chain, rangeId) {
     var frameEl = document.getElementById("legacyFrame");
+    var logHtml = '<div class="log" id="exploitLog">[' + new Date().toLocaleTimeString() + '] بدء تشغيل: ' + chain.name + '\nالمصدر: ' + chain.source + '\n</div>';
 
-    if (chain.type === "script") {
-      showStatus('<div>جاري تحميل: ' + chain.name + '...</div><div class="sub">لا تغلق المتصفح</div>');
-      var s = document.createElement("script");
-      s.src = chain.url + "?t=" + Date.now();
-      s.onload = function () {
-        bump(C.loaded);
-        showStatus('<div>تم تحميل: ' + chain.name + '</div><div class="sub">انتظر انتهاء التنفيذ.</div>');
-      };
-      s.onerror = function () {
-        showStatus('<div>فشل تحميل: ' + chain.name + '</div><div class="sub">جرّب البديل.</div>' + altButtons(rangeId));
-      };
-      document.body.appendChild(s);
-      return;
-    }
+    showStatus('<div>جاري تشغيل: ' + chain.name + '</div><div class="sub">المصدر: ' + chain.source + '</div>' + logHtml);
 
-    showStatus('<div>جاري تشغيل: ' + chain.name + '...</div><div class="sub">لا تغلق المتصفح — إذا طفى الجهاز هذا طبيعي.</div>');
     frameEl.onload = function () {
       bump(C.loaded);
       showStatus(
         '<div>تم تحميل: ' + chain.name + '</div>' +
+        '<div class="sub">المصدر: ' + chain.source + '</div>' +
         '<div class="sub">إذا لم يبدأ التهكير، جرّب البديل.</div>' +
         altButtons(rangeId)
       );
     };
     frameEl.src = chain.url + (chain.url.indexOf("?") >= 0 ? "&" : "?") + "t=" + Date.now();
+
+    setTimeout(function () {
+      var logEl = document.getElementById("exploitLog");
+      if (logEl) logEl.textContent += '[' + new Date().toLocaleTimeString() + '] في انتظار الاستغلال...\n';
+    }, 5000);
+
+    setTimeout(function () {
+      var logEl = document.getElementById("exploitLog");
+      if (logEl) logEl.textContent += '[' + new Date().toLocaleTimeString() + '] إذا لم يظهر أي شيء، قد يكون الجهاز قد أطفأ. أعد التشغيل وحاول.\n';
+    }, 20000);
   }
 
   function altButtons(rangeId) {
@@ -342,7 +347,7 @@
     var html = "";
     for (var i=0;i<chains.length;i++) {
       if (i === currentChainIdx) continue;
-      html += '<button class="btn" onclick="runAlt(\'' + rangeId + '\',' + i + ')">' + chains[i].name + '</button>';
+      html += '<button class="btn" onclick="runAlt(\'' + rangeId + '\',' + i + ')">' + chains[i].name + ' <span style="font-size:9px;opacity:0.7">(' + chains[i].source + ')</span></button>';
     }
     return html;
   }
@@ -367,7 +372,7 @@
       return;
     }
 
-    showStatus('<div>فحص السلسلة الأساسية...</div><div class="sub">' + chains[0].name + '</div>');
+    showStatus('<div>فحص السلسلة الأساسية...</div><div class="sub">' + chains[0].name + ' (المصدر: ' + chains[0].source + ')</div>');
 
     checkUrl(chains[0].url, function (ok) {
       if (!ok) {
