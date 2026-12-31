@@ -33,6 +33,8 @@
   #infoBox{display:none;border:1px solid #222;background:#070707;padding:14px 16px;margin-bottom:16px;font-size:13px;line-height:1.9;color:#bbb}
   #infoBox b{color:#fff}
   #infoBox .sub{color:#777;font-size:11px;margin-top:6px}
+  .warn-box{border:1px solid #5a3a10;background:#1a1206;padding:12px 14px;margin-bottom:16px;font-size:12px;line-height:1.8;color:#e0b060}
+  .warn-box b{color:#ffcf70}
   .title{font-size:13px;font-weight:800;color:#fff;margin:24px 0 12px;padding-bottom:8px;border-bottom:1px solid #1a1a1a;letter-spacing:.5px}
   .grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(145px,1fr));gap:10px}
   .card{border:1px solid #242424;background:#070707;color:#fff;padding:14px 8px;text-align:center;cursor:pointer;font-family:inherit;transition:.15s}
@@ -45,7 +47,7 @@
   #status{display:none;border:1px solid #222;background:#070707;padding:16px;margin-top:16px;font-size:13px;line-height:1.8}
   #status.on{display:block}
   #status .sub{color:#888;font-size:11px;margin-top:8px}
-  #status .btn{display:inline-block;margin-top:12px;padding:9px 16px;border:1px solid #fff;background:#000;color:#fff;font-family:inherit;font-size:12px;font-weight:800;cursor:pointer}
+  #status .btn{display:inline-block;margin-top:12px;padding:9px 16px;border:1px solid #fff;background:#000;color:#fff;font-family:inherit;font-size:12px;font-weight:800;cursor:pointer;margin-right:6px;margin-bottom:6px}
   #status .btn:active{background:#fff;color:#000}
   iframe.hidden-frame{position:fixed;width:1px;height:1px;left:-9999px;top:-9999px;opacity:0;pointer-events:none;border:0}
   .foot{text-align:center;margin-top:40px;padding-top:22px;border-top:1px solid #1a1a1a;color:#666;font-size:12px}
@@ -84,26 +86,35 @@
     <button class="info-btn" id="infoBtn" onclick="toggleInfo()">تعليمات</button>
   </div>
 
+  <div class="warn-box">
+    <b>⚠️ إذا توقف التهكير بعد ما كان شغال:</b><br>
+    متصفح PS4 يخزن كل هوست في نفس الكاش. افتح <b>OPTIONS → Settings → Clear Cache & Cookies</b> ثم أعد تشغيل الجهاز (إطفاء كامل). هذا يحل التعارض مع المواقع الثانية.
+    <br><br>
+    <button class="info-btn" style="margin:8px 0 0" onclick="clearCacheHelp()">كيف أمسح الكاش؟</button>
+  </div>
+
   <div id="infoBox">
     <div><b>طريقة الاستخدام:</b></div>
     <div>1. افتح الرابط من متصفح PS4.</div>
     <div>2. انتظر التشيكر يكتشف إصدارك.</div>
-    <div>3. اضغط بطاقة إصدارك.</div>
+    <div>3. اضغط بطاقة إصدارك — يختار السلسلة المناسبة تلقائياً.</div>
     <div>4. انتظر — لا تغلق المتصفح.</div>
-    <div class="sub">إذا ظهرت رسالة "فشل" أو "تعذر الاتصال": امسح كاش المتصفح وأعد المحاولة.</div>
+    <div class="sub">إذا فشلت سلسلة، جرّب زر "سلسلة بديلة" اللي يطلع تحت.</div>
+
     <div style="margin-top:12px"><b>14.05 (تجريبي):</b></div>
+    <div>• GoldHEN v2.4b19.3 — قد يحتاج عدة محاولات.</div>
     <div>• إذا طفى الجهاز فجأة = طبيعي، أعد تشغيله وحاول.</div>
-    <div>• إذا ظهرت "الذاكرة ممتلئة": امسح كاش المتصفح (OPTIONS → Settings → Clear Cache) ثم أعد المحاولة.</div>
-    <div>• محاولة واحدة لكل إقلاع — لا تكرر بدون إطفاء كامل.</div>
-    <div>• قد يحتاج عدة محاولات — هذا طبيعي.</div>
+    <div>• إذا ظهرت "الذاكرة ممتلئة": امسح كاش المتصفح وأعد المحاولة.</div>
+    <div>• أول تشغيل لازم يكون أونلاين عشان الكاش، بعدها أوفلاين أسرع (7-9 ثواني).</div>
+    <div>• PS4 Pro على 14.04 غير مدعوم حالياً (توقف DMEM).</div>
+
     <div style="margin-top:12px"><b>14.04:</b></div>
-    <div>• HEN 2.2.0 / GoldHEN 2.4b19 — محاولة واحدة لكل إقلاع.</div>
-    <div>• إذا فشل: أعد تشغيل الجهاز وجرب مرة ثانية.</div>
+    <div>• SaudiDos 1404hen + GoldHEN v2.4b19 — محاولة واحدة لكل إقلاع.</div>
+
     <div style="margin-top:12px"><b>ملاحظات عامة:</b></div>
     <div>• لا تحدّث إذا كان إصدارك مدعوم.</div>
     <div>• عطّل التحديثات التلقائية.</div>
-    <div>• لا تستخدم أكثر من محاولة بدون إعادة تشغيل إذا فشل.</div>
-    <div class="sub">14.05 يعتمد على سلسلة TakeOffOxy/Meridian عبر mansoor0x/exlpo — ليس استغلالاً مستقلاً بالكامل.</div>
+    <div>• لا تستخدم أكثر من محاولة بدون إعادة تشغيل كاملة إذا فشل.</div>
   </div>
 
   <div class="title">اختر إصدارك</div>
@@ -125,58 +136,109 @@
 (function () {
   "use strict";
 
-  var RANGES = [
-    { id: "5.05", label: "5.05 / 5.07", note: "Legacy 5.05", stable: true, special: "505" },
-    { id: "6.72", label: "6.72", note: "Legacy 6.72", stable: true, special: "672" },
-    { id: "7.00-8.52", label: "7.00 — 8.52", note: "PSFree + Lapse", stable: true },
-    { id: "9.00-9.60", label: "9.00 — 9.60", note: "PSFree + Lapse", stable: true },
-    { id: "10.00-11.02", label: "10.00 — 11.02", note: "CSS FontFace", stable: true },
-    { id: "11.50-12.02", label: "11.50 — 12.02", note: "Lapse", stable: true },
-    { id: "12.50-13.00", label: "12.50 — 13.00", note: "Poops", stable: true },
-    { id: "13.02-13.52", label: "13.02 — 13.52", note: "Afterglow", stable: true },
-    { id: "14.00-14.02", label: "14.00 — 14.02", note: "Afterglow", stable: true },
-    { id: "14.04", label: "14.04", note: "AFUNIX + fire_bh", stable: true },
-    { id: "14.05", label: "14.05", note: "exlpo / GoldHEN 2.4b19.2", stable: false }
-  ];
-
-  var $ = function (id) { return document.getElementById(id); };
-  var fwEl = $("fw"), fwsEl = $("fws"), gridEl = $("grid"), statusEl = $("status");
-  var checkEl = $("check"), appEl = $("app"), frameEl = $("legacyFrame");
-  var currentFw = null, currentRange = null, lastChain = null;
-
   var API = "https://api.counterapi.dev/v1/darkzoneweb/";
   var C = { visits: "visits", tried: "tried", loaded: "loaded", online: "online" };
 
   function api(name, action) {
-    var url = API + name + "/" + (action || "");
-    return fetch(url, { cache: "no-store" }).then(function (r) {
-      if (!r.ok) throw new Error("http " + r.status);
-      return r.json();
-    });
+    return fetch(API + name + "/" + (action || ""), { cache: "no-store" })
+      .then(function (r) { if (!r.ok) throw new Error("http " + r.status); return r.json(); });
   }
   function bump(name) { try { api(name, "up").catch(function () {}); } catch (e) {} }
   function getCount(name) {
     return api(name, "").then(function (d) {
-      if (d && typeof d.count === "number") return d.count;
-      if (d && typeof d.value === "number") return d.value;
-      return 0;
+      return (d && typeof d.count === "number") ? d.count : ((d && typeof d.value === "number") ? d.value : 0);
     }).catch(function () { return null; });
   }
   function showStats() {
     Promise.all([getCount(C.visits), getCount(C.tried), getCount(C.loaded), getCount(C.online)])
       .then(function (r) {
-        $("stVisits").textContent = r[0] == null ? "--" : r[0];
-        $("stTried").textContent = r[1] == null ? "--" : r[1];
-        $("stLoaded").textContent = r[2] == null ? "--" : r[2];
-        $("stOnline").textContent = r[3] == null ? "--" : r[3];
+        document.getElementById("stVisits").textContent = r[0] == null ? "--" : r[0];
+        document.getElementById("stTried").textContent = r[1] == null ? "--" : r[1];
+        document.getElementById("stLoaded").textContent = r[2] == null ? "--" : r[2];
+        document.getElementById("stOnline").textContent = r[3] == null ? "--" : r[3];
       });
   }
   function onlineUp() { try { api(C.online, "up").catch(function () {}); } catch (e) {} }
   function onlineDown() {
-    try {
-      fetch(API + C.online + "/down", { keepalive: true, cache: "no-store" }).catch(function () {});
-    } catch (e) {}
+    try { fetch(API + C.online + "/down", { keepalive: true, cache: "no-store" }).catch(function () {}); } catch (e) {}
   }
+
+  var RANGES = [
+    { id: "4.50-5.07", label: "4.50 — 5.07", note: "BPF Double Free", stable: true },
+    { id: "5.05", label: "5.05", note: "WebKit Legacy", stable: true },
+    { id: "6.70-6.72", label: "6.70 — 6.72", note: "Bad Hoist", stable: true },
+    { id: "6.72", label: "6.72", note: "GoldHEN 6.72", stable: true },
+    { id: "7.00-8.52", label: "7.00 — 8.52", note: "PSFree + Lapse", stable: true },
+    { id: "9.00-9.60", label: "9.00 — 9.60", note: "PSFree + Lapse", stable: true },
+    { id: "10.00-11.02", label: "10.00 — 11.02", note: "CSSFontFace + Lapse", stable: true },
+    { id: "11.50-12.02", label: "11.50 — 12.02", note: "Wobkot + Lapse", stable: true },
+    { id: "12.50-13.00", label: "12.50 — 13.00", note: "Slopkit + Netctrl", stable: true },
+    { id: "13.02-13.52", label: "13.02 — 13.52", note: "Slopkit + Relapse", stable: true },
+    { id: "14.00-14.02", label: "14.00 — 14.02", note: "Slopkit + Afterglow", stable: true },
+    { id: "14.04", label: "14.04", note: "SaudiDos 1404hen", stable: true },
+    { id: "14.05", label: "14.05", note: "GoldHEN v2.4b19.3", stable: false }
+  ];
+
+  var CHAINS = {
+    "4.50-5.07": [
+      { name: "WebKitty (BPF Double Free)", url: "https://arabpixel.github.io/WebKitty/", type: "iframe", stable: true },
+      { name: "X-F1REBALL-X", url: "https://x-f1reball-x.github.io/ps4-jb/", type: "iframe", stable: true }
+    ],
+    "5.05": [
+      { name: "WebKitty", url: "https://arabpixel.github.io/WebKitty/", type: "iframe", stable: true },
+      { name: "GamerHack 5.05", url: "https://gamerhack.github.io/505/", type: "iframe", stable: true }
+    ],
+    "6.70-6.72": [
+      { name: "WebKitty (Bad Hoist)", url: "https://arabpixel.github.io/WebKitty/", type: "iframe", stable: true },
+      { name: "GamerHack 6.72", url: "https://gamerhack.github.io/672/", type: "iframe", stable: true }
+    ],
+    "6.72": [
+      { name: "GamerHack 6.72", url: "legacy/672goldhen/index.html", type: "iframe", stable: true },
+      { name: "WebKitty 6.72", url: "https://arabpixel.github.io/WebKitty/", type: "iframe", stable: true }
+    ],
+    "7.00-8.52": [
+      { name: "WebKitty (PSFree+Lapse)", url: "https://arabpixel.github.io/WebKitty/", type: "iframe", stable: true },
+      { name: "GamerHack g2all", url: "https://gamerhack.github.io/g2all/", type: "iframe", stable: true },
+      { name: "X-F1REBALL-X", url: "https://x-f1reball-x.github.io/ps4-jb/", type: "iframe", stable: true }
+    ],
+    "9.00-9.60": [
+      { name: "X-F1REBALL-X (Wobkot+Afterglow)", url: "https://x-f1reball-x.github.io/ps4-jb/", type: "iframe", stable: true },
+      { name: "WebKitty", url: "https://arabpixel.github.io/WebKitty/", type: "iframe", stable: true },
+      { name: "GamerHack 9.00", url: "https://gamerhack.github.io/900v3/", type: "iframe", stable: true }
+    ],
+    "10.00-11.02": [
+      { name: "X-F1REBALL-X", url: "https://x-f1reball-x.github.io/ps4-jb/", type: "iframe", stable: true },
+      { name: "WebKitty (CSSFontFace+Lapse)", url: "https://arabpixel.github.io/WebKitty/", type: "iframe", stable: true },
+      { name: "GamerHack g2all", url: "https://gamerhack.github.io/g2all/", type: "iframe", stable: true }
+    ],
+    "11.50-12.02": [
+      { name: "X-F1REBALL-X", url: "https://x-f1reball-x.github.io/ps4-jb/", type: "iframe", stable: true },
+      { name: "WebKitty (Wobkot+Lapse)", url: "https://arabpixel.github.io/WebKitty/", type: "iframe", stable: true }
+    ],
+    "12.50-13.00": [
+      { name: "X-F1REBALL-X", url: "https://x-f1reball-x.github.io/ps4-jb/", type: "iframe", stable: true },
+      { name: "WebKitty (Slopkit+Netctrl)", url: "https://arabpixel.github.io/WebKitty/", type: "iframe", stable: true }
+    ],
+    "13.02-13.52": [
+      { name: "X-F1REBALL-X", url: "https://x-f1reball-x.github.io/ps4-jb/", type: "iframe", stable: true },
+      { name: "WebKitty (Slopkit+Relapse)", url: "https://arabpixel.github.io/WebKitty/", type: "iframe", stable: true }
+    ],
+    "14.00-14.02": [
+      { name: "X-F1REBALL-X (Afterglow)", url: "https://x-f1reball-x.github.io/ps4-jb/", type: "iframe", stable: true },
+      { name: "WebKitty (Slopkit+Afterglow)", url: "https://arabpixel.github.io/WebKitty/", type: "iframe", stable: true },
+      { name: "GamerHack g2all", url: "https://gamerhack.github.io/g2all/", type: "iframe", stable: true }
+    ],
+    "14.04": [
+      { name: "X-F1REBALL-X (SaudiDos)", url: "https://x-f1reball-x.github.io/ps4-jb/", type: "iframe", stable: true },
+      { name: "WebKitty (Slopkit+Blackpool)", url: "https://arabpixel.github.io/WebKitty/", type: "iframe", stable: true }
+    ],
+    "14.05": [
+      { name: "X-F1REBALL-X (GoldHEN v2.4b19.3)", url: "https://x-f1reball-x.github.io/ps4-jb/", type: "iframe", stable: false },
+      { name: "WebKitty (HEN Payload Loader)", url: "https://arabpixel.github.io/WebKitty/", type: "iframe", stable: false }
+    ]
+  };
+
+  var currentFw = null, currentRange = null, currentChainIdx = 0;
 
   function parseFw() {
     var ua = navigator.userAgent || "";
@@ -190,45 +252,27 @@
   function rangeFor(fw) {
     if (!fw) return null;
     var M = fw.major, m = fw.minor;
-    if (M === 5 && (m === 5 || m === 7)) return "5.05";
-    if (M === 6 && m === 72) return "6.72";
+    if (M === 4 && m >= 50) return "4.50-5.07";
+    if (M === 5) { if (m === 5) return "5.05"; if (m >= 0) return "4.50-5.07"; return null; }
+    if (M === 6) { if (m === 72) return "6.72"; if (m >= 70 && m <= 72) return "6.70-6.72"; return null; }
     if (M === 7 || M === 8) return "7.00-8.52";
     if (M === 9 && m >= 0 && m <= 60) return "9.00-9.60";
     if (M === 10) return "10.00-11.02";
-    if (M === 11) {
-      if (m <= 2) return "10.00-11.02";
-      if (m >= 50) return "11.50-12.02";
-      return null;
-    }
-    if (M === 12) {
-      if (m <= 2) return "11.50-12.02";
-      if (m >= 50) return "12.50-13.00";
-      return null;
-    }
-    if (M === 13) {
-      if (m === 0) return "12.50-13.00";
-      if (m >= 2 && m <= 52) return "13.02-13.52";
-      return null;
-    }
-    if (M === 14) {
-      if (m >= 0 && m <= 2) return "14.00-14.02";
-      if (m === 4) return "14.04";
-      if (m === 5) return "14.05";
-      return null;
-    }
+    if (M === 11) { if (m <= 2) return "10.00-11.02"; if (m >= 50) return "11.50-12.02"; return null; }
+    if (M === 12) { if (m <= 2) return "11.50-12.02"; if (m >= 50) return "12.50-13.00"; return null; }
+    if (M === 13) { if (m === 0) return "12.50-13.00"; if (m >= 2 && m <= 52) return "13.02-13.52"; return null; }
+    if (M === 14) { if (m >= 0 && m <= 2) return "14.00-14.02"; if (m === 4) return "14.04"; if (m === 5) return "14.05"; return null; }
     return null;
   }
 
-  function getRange(id) {
-    for (var i = 0; i < RANGES.length; i++) if (RANGES[i].id === id) return RANGES[i];
-    return null;
-  }
-  function rangeLabel(id) { var r = getRange(id); return r ? r.label : id; }
-  function rangeStable(id) { var r = getRange(id); return r ? r.stable : false; }
+  function getRange(id) { for (var i=0;i<RANGES.length;i++) if (RANGES[i].id===id) return RANGES[i]; return null; }
+  function rangeLabel(id) { var r=getRange(id); return r?r.label:id; }
+  function rangeStable(id) { var r=getRange(id); return r?r.stable:false; }
 
   function buildGrid() {
+    var gridEl = document.getElementById("grid");
     gridEl.innerHTML = "";
-    for (var i = 0; i < RANGES.length; i++) {
+    for (var i=0;i<RANGES.length;i++) {
       (function (r) {
         var b = document.createElement("button");
         b.type = "button";
@@ -237,188 +281,156 @@
           '<div class="fw">' + r.label + '</div>' +
           '<div class="nm">' + r.note + '</div>' +
           '<span class="bd' + (r.stable ? "" : " beta") + '">' + (r.stable ? "مستقر" : "تجريبي") + '</span>';
-        b.onclick = function () { run(r); };
+        b.onclick = function () { run(r.id); };
         gridEl.appendChild(b);
       })(RANGES[i]);
     }
   }
 
-  function showStatus(html) { statusEl.className = "on"; statusEl.innerHTML = html; }
-
-  function fetchWithTimeout(url, opts, ms) {
-    return new Promise(function (resolve, reject) {
-      var timer = setTimeout(function () { reject(new Error("timeout")); }, ms);
-      fetch(url, opts).then(function (res) { clearTimeout(timer); resolve(res); },
-        function (err) { clearTimeout(timer); reject(err); });
-    });
+  function showStatus(html) {
+    var s = document.getElementById("status");
+    s.className = "on";
+    s.innerHTML = html;
   }
 
-  function preflight(r, cb) {
-    var entry;
-    if (r.special === "505") entry = "legacy/505/exploit.js";
-    else if (r.special === "672") entry = "legacy/672goldhen/index.html";
-    else entry = "js/jb.js";
-
+  function checkUrl(url, cb) {
     var done = false;
-    function finish(ok) { if (done) return; done = true; cb(ok, entry); }
-
+    function finish(ok) { if (done) return; done = true; cb(ok); }
     try {
-      fetchWithTimeout(entry, { method: "HEAD", cache: "no-store" }, 2500)
-        .then(function (res) {
-          if (res && res.ok) return finish(true);
-          return tryGet();
-        }).catch(function () { tryGet(); });
-    } catch (e) { tryGet(); }
+      fetch(url, { method: "HEAD", cache: "no-store" })
+        .then(function (r) { finish(r && r.ok); })
+        .catch(function () {
+          fetch(url, { method: "GET", cache: "no-store", headers: { "Range": "bytes=0-0" } })
+            .then(function (r) { finish(r && (r.ok || r.status === 206)); })
+            .catch(function () { finish(false); });
+        });
+    } catch (e) { finish(false); }
+  }
 
-    function tryGet() {
-      try {
-        fetchWithTimeout(entry, { method: "GET", cache: "no-store", headers: { "Range": "bytes=0-0" } }, 2500)
-          .then(function (res) { finish(res && (res.ok || res.status === 206)); })
-          .catch(function () { finish(false); });
-      } catch (e) { finish(false); }
+  function runChain(chain, rangeId) {
+    var frameEl = document.getElementById("legacyFrame");
+
+    if (chain.type === "script") {
+      showStatus('<div>جاري تحميل: ' + chain.name + '...</div><div class="sub">لا تغلق المتصفح</div>');
+      var s = document.createElement("script");
+      s.src = chain.url + "?t=" + Date.now();
+      s.onload = function () {
+        bump(C.loaded);
+        showStatus('<div>تم تحميل: ' + chain.name + '</div><div class="sub">انتظر انتهاء التنفيذ.</div>');
+      };
+      s.onerror = function () {
+        showStatus('<div>فشل تحميل: ' + chain.name + '</div><div class="sub">جرّب البديل.</div>' + altButtons(rangeId));
+      };
+      document.body.appendChild(s);
+      return;
     }
-  }
 
-  function loadClassic(url, label) {
-    showStatus('<div>جاري تحميل سلسلة ' + label + '...</div><div class="sub">لا تغلق المتصفح</div>');
-    var s = document.createElement("script");
-    s.src = url + "?t=" + Date.now();
-    s.onload = function () {
-      bump(C.loaded);
-      showStatus('<div>تم تحميل سلسلة ' + label + '.</div><div class="sub">انتظر انتهاء التنفيذ.</div>');
-    };
-    s.onerror = function () {
-      showStatus('<div>فشل تحميل السلسلة.</div><div class="sub">امسح كاش المتصفح وأعد المحاولة.</div>');
-    };
-    document.body.appendChild(s);
-  }
-
-  function loadIframe(url, label) {
-    lastChain = url;
-    showStatus('<div>جاري تشغيل ' + label + '...</div><div class="sub">لا تغلق المتصفح — إذا طفى الجهاز هذا طبيعي.</div>');
+    showStatus('<div>جاري تشغيل: ' + chain.name + '...</div><div class="sub">لا تغلق المتصفح — إذا طفى الجهاز هذا طبيعي.</div>');
     frameEl.onload = function () {
       bump(C.loaded);
       showStatus(
-        '<div>تم تحميل سلسلة ' + label + '.</div>' +
-        '<div class="sub">إذا لم يبدأ التهكير، اضغط إعادة المحاولة.</div>' +
-        '<button class="btn" onclick="retryChain()">إعادة المحاولة</button>'
+        '<div>تم تحميل: ' + chain.name + '</div>' +
+        '<div class="sub">إذا لم يبدأ التهكير، جرّب البديل.</div>' +
+        altButtons(rangeId)
       );
     };
-    frameEl.src = url + (url.indexOf("?") >= 0 ? "&" : "?") + "t=" + Date.now();
+    frameEl.src = chain.url + (chain.url.indexOf("?") >= 0 ? "&" : "?") + "t=" + Date.now();
   }
 
-  window.retryChain = function () {
-    if (!lastChain) return;
-    loadIframe(lastChain, "السلسلة");
+  function altButtons(rangeId) {
+    var chains = CHAINS[rangeId] || [];
+    var html = "";
+    for (var i=0;i<chains.length;i++) {
+      if (i === currentChainIdx) continue;
+      html += '<button class="btn" onclick="runAlt(\'' + rangeId + '\',' + i + ')">' + chains[i].name + '</button>';
+    }
+    return html;
+  }
+
+  window.runAlt = function (rangeId, idx) {
+    currentChainIdx = idx;
+    var chains = CHAINS[rangeId] || [];
+    if (chains[idx]) runChain(chains[idx], rangeId);
   };
 
-  function applyParams(range, fw) {
-    var p = new URLSearchParams();
-    p.set("payload", "goldhen");
-    if (range === "14.04") {
-      p.set("h1", "1");
-      p.set("repl", "1");
-      p.set("verbose", "1");
-      p.set("slots", "5000000");
-      p.set("primattempts", "3");
-      p.set("pro_dmem_manual", "1");
-    }
-    if (fw && fw.version === "9.20") {
-      try {
-        var real = navigator.userAgent;
-        Object.defineProperty(navigator, "userAgent", {
-          value: real.replace("9.20", "9.00"),
-          configurable: true
-        });
-      } catch (e) {}
-    }
-    var qs = p.toString();
-    try { history.replaceState(null, "", location.pathname + "#" + qs); }
-    catch (e) { location.hash = qs; }
-  }
-
-  function runModern(range) {
-    applyParams(range, currentFw);
-    var tries = 0, max = (range === "14.05") ? 4 : 2;
-
-    function attempt() {
-      tries++;
-      showStatus(
-        '<div>جاري التشغيل: ' + rangeLabel(range) + ' (' + tries + '/' + max + ')</div>' +
-        '<div class="sub">لا تغلق المتصفح — إذا طفى الجهاز هذا طبيعي. إذا ظهرت "الذاكرة ممتلئة" امسح الكاش.</div>'
-      );
-      import("./js/jb.js?t=" + Date.now() + "&try=" + tries).catch(function () {
-        showStatus('<div>فشل تحميل js/jb.js</div><div class="sub">امسح كاش المتصفح وأعد المحاولة.</div>');
-      });
-      var iv = setInterval(function () {
-        if (document.body.classList.contains("done")) {
-          clearInterval(iv);
-          bump(C.loaded);
-          showStatus('<div>تم التهكير بنجاح.</div>');
-        } else if (document.body.classList.contains("fail")) {
-          clearInterval(iv);
-          if (tries < max) {
-            showStatus('<div>فشلت المحاولة — إعادة المحاولة...</div>');
-            setTimeout(attempt, 2000);
-          } else {
-            showStatus(
-              '<div>فشلت المحاولة.</div>' +
-              '<div class="sub">أعد تشغيل الجهاز (إطفاء كامل) ثم حاول مرة ثانية. امسح الكاش إذا ظهرت "الذاكرة ممتلئة".</div>'
-            );
-          }
-        }
-      }, 1000);
-    }
-    attempt();
-  }
-
-  function run(r) {
+  function run(rangeId) {
+    var r = getRange(rangeId);
     if (!r) return;
-    currentRange = r.id;
+    currentRange = rangeId;
+    currentChainIdx = 0;
     buildGrid();
     bump(C.tried);
 
-    showStatus('<div>فحص الملفات...</div><div class="sub">جاري التحقق من سلامة السلسلة.</div>');
+    var chains = CHAINS[rangeId] || [];
+    if (!chains.length) {
+      showStatus('<div>لا توجد سلسلة مسجلة لهذا الإصدار.</div>');
+      return;
+    }
 
-    preflight(r, function (ok, entry) {
+    showStatus('<div>فحص السلسلة الأساسية...</div><div class="sub">' + chains[0].name + '</div>');
+
+    checkUrl(chains[0].url, function (ok) {
       if (!ok) {
         showStatus(
-          '<div>الملف غير موجود أو تالف: ' + entry + '</div>' +
-          '<div class="sub">امسح كاش المتصفح وأعد المحاولة. إذا استمرت المشكلة تأكد من رفع المجلد المطلوب.</div>'
+          '<div>السلسلة الأساسية غير متاحة: ' + chains[0].name + '</div>' +
+          '<div class="sub">جرّب سلسلة بديلة:</div>' + altButtons(rangeId)
         );
         return;
       }
-      if (r.special === "505") return loadClassic("legacy/505/exploit.js", "5.05");
-      if (r.special === "672") return loadIframe("legacy/672goldhen/index.html", "6.72");
-      runModern(r.id);
+      runChain(chains[0], rangeId);
     });
   }
 
   window.toggleInfo = function () {
     var b = document.getElementById("infoBox");
-    b.style.display = b.style.display === "block" ? "none" : "block";
+    b.style.display = (b.style.display === "block") ? "none" : "block";
+  };
+
+  window.clearCacheHelp = function () {
+    showStatus(
+      '<div><b>مسح الكاش في متصفح PS4:</b></div>' +
+      '<div class="sub">' +
+      '1. افتح المتصفح → اضغط OPTIONS في يد التحكم.<br>' +
+      '2. اختر Settings → Delete Cookies / Clear Cache / Clear History.<br>' +
+      '3. اقفل المتصفح.<br>' +
+      '4. أطفئ الجهاز إطفاءً كاملاً (Power → Turn Off PS4) — مو Rest Mode.<br>' +
+      '5. شغّل الجهاز وافتح الرابط من جديد.' +
+      '</div>' +
+      '<div class="sub" style="margin-top:8px">إذا استمرت المشكلة: Settings → Application Saved Data Management → Saved Data in System Storage → Delete → Web Browser.</div>'
+    );
   };
 
   function boot() {
     currentFw = parseFw();
+    var fwEl = document.getElementById("fw");
+    var fwsEl = document.getElementById("fws");
+
     if (!currentFw) {
       fwEl.textContent = "غير معروف";
       fwsEl.textContent = "افتح الصفحة من متصفح PS4 لاكتشاف الإصدار.";
       buildGrid();
-      checkEl.classList.add("hide");
-      appEl.style.display = "block";
+      document.getElementById("check").classList.add("hide");
+      document.getElementById("app").style.display = "block";
       return;
     }
+
     fwEl.textContent = currentFw.version;
     currentRange = rangeFor(currentFw);
+
     if (currentRange) {
-      fwsEl.textContent = "الإصدار المناسب: " + rangeLabel(currentRange) + " — " + (rangeStable(currentRange) ? "مستقر" : "تجريبي");
+      var chains = CHAINS[currentRange] || [];
+      fwsEl.textContent =
+        "الإصدار المناسب: " + rangeLabel(currentRange) +
+        " — " + (rangeStable(currentRange) ? "مستقر" : "تجريبي") +
+        " (" + chains.length + " سلسلة متاحة)";
     } else {
       fwsEl.textContent = "الإصدار غير مدعوم حالياً.";
     }
+
     buildGrid();
-    checkEl.classList.add("hide");
-    appEl.style.display = "block";
+    document.getElementById("check").classList.add("hide");
+    document.getElementById("app").style.display = "block";
+
     onlineUp();
     bump(C.visits);
     showStats();
