@@ -1,4 +1,5 @@
 <!DOCTYPE html>
+<!-- DARK ZONE BUILD: 2026-12-31-142649 -->
 <html lang="ar" dir="rtl">
 <head>
 <meta charset="UTF-8">
@@ -47,9 +48,9 @@
   #status{display:none;border:1px solid #222;background:#070707;padding:16px;margin-top:16px;font-size:13px;line-height:1.8}
   #status.on{display:block}
   #status .sub{color:#888;font-size:11px;margin-top:8px}
-  #status .btn{display:inline-block;margin-top:12px;padding:9px 16px;border:1px solid #fff;background:#000;color:#fff;font-family:inherit;font-size:12px;font-weight:800;cursor:pointer;margin-right:6px;margin-bottom:6px}
+  #status .btn{display:inline-block;margin-top:12px;padding:9px 16px;border:1px solid #fff;background:#000;color:#fff;font-family:inherit;font-size:12px;font-weight:800;cursor:pointer}
   #status .btn:active{background:#fff;color:#000}
-  #status .log{background:#000;border:1px solid #1a1a1a;padding:10px;margin-top:12px;font-family:ui-monospace,monospace;font-size:11px;color:#8a7aa8;max-height:220px;overflow-y:auto;white-space:pre-wrap;direction:ltr;text-align:left}
+  #status .log{background:#000;border:1px solid #1a1a1a;padding:10px;margin-top:12px;font-family:ui-monospace,monospace;font-size:11px;color:#8a7aa8;max-height:240px;overflow-y:auto;white-space:pre-wrap;direction:ltr;text-align:left}
   iframe.hidden-frame{position:fixed;width:1px;height:1px;left:-9999px;top:-9999px;opacity:0;pointer-events:none;border:0}
   .foot{text-align:center;margin-top:40px;padding-top:22px;border-top:1px solid #1a1a1a;color:#666;font-size:12px}
   .foot b{display:block;color:#fff;letter-spacing:2px;margin-bottom:6px}
@@ -98,19 +99,19 @@
     <div><b>طريقة الاستخدام:</b></div>
     <div>1. افتح الرابط من متصفح PS4.</div>
     <div>2. انتظر التشيكر يكتشف إصدارك.</div>
-    <div>3. اضغط بطاقة إصدارك — التطبيق يجرب كل السلاسل تلقائياً.</div>
-    <div>4. انتظر — لا تغلق المتصفح.</div>
+    <div>3. اضغط بطاقة إصدارك — التطبيق يجرب كل السلاسل تلقائياً بالتكرار لحين النجاح.</div>
+    <div>4. لا تغلق المتصفح أثناء المحاولات.</div>
+    <div class="sub">يمكنك إيقاف المحاولات بزر "إيقاف".</div>
 
     <div style="margin-top:12px"><b>14.05 (تجريبي):</b></div>
     <div>• GoldHEN v2.4b19.3 — قد يحتاج عدة محاولات.</div>
     <div>• إذا طفى الجهاز فجأة = طبيعي، أعد تشغيله وحاول.</div>
     <div>• إذا ظهرت "الذاكرة ممتلئة": امسح كاش المتصفح وأعد المحاولة.</div>
-    <div>• أول تشغيل لازم يكون أونلاين، بعدها أوفلاين أسرع.</div>
 
     <div style="margin-top:12px"><b>ملاحظات عامة:</b></div>
     <div>• لا تحدّث إذا كان إصدارك مدعوم.</div>
     <div>• عطّل التحديثات التلقائية.</div>
-    <div>• محاولة واحدة لكل إقلاع بعد أي فشل.</div>
+    <div>• بعد أي فشل: إطفاء كامل ثم محاولة جديدة.</div>
   </div>
 
   <div class="title">اختر إصدارك</div>
@@ -177,71 +178,72 @@
 
   var CHAINS = {
     "4.50-5.07": [
-      { name: "WebKitty (BPF Double Free)", url: "https://arabpixel.github.io/WebKitty/", source: "ArabPixel/WebKitty", wait: 22000 },
-      { name: "GamerHackRev", url: "https://melodious-nub.github.io/GamerHackRev/all/", source: "GamerHackRev", wait: 22000 }
+      { name: "WebKitty (BPF Double Free)", url: "https://arabpixel.github.io/WebKitty/", source: "ArabPixel/WebKitty", wait: 20000 },
+      { name: "GamerHackRev", url: "https://melodious-nub.github.io/GamerHackRev/all/", source: "GamerHackRev", wait: 20000 }
     ],
     "5.05": [
-      { name: "GamerHackRev", url: "https://melodious-nub.github.io/GamerHackRev/all/", source: "GamerHackRev", wait: 22000 },
-      { name: "WebKitty", url: "https://arabpixel.github.io/WebKitty/", source: "ArabPixel/WebKitty", wait: 22000 },
-      { name: "GamerHack 5.05", url: "https://gamerhack.github.io/505/", source: "GamerHack", wait: 22000 }
+      { name: "GamerHackRev", url: "https://melodious-nub.github.io/GamerHackRev/all/", source: "GamerHackRev", wait: 20000 },
+      { name: "WebKitty", url: "https://arabpixel.github.io/WebKitty/", source: "ArabPixel/WebKitty", wait: 20000 },
+      { name: "GamerHack 5.05", url: "https://gamerhack.github.io/505/", source: "GamerHack", wait: 20000 }
     ],
     "6.70-6.72": [
-      { name: "WebKitty (Bad Hoist)", url: "https://arabpixel.github.io/WebKitty/", source: "ArabPixel/WebKitty", wait: 22000 },
-      { name: "GamerHackRev", url: "https://melodious-nub.github.io/GamerHackRev/all/", source: "GamerHackRev", wait: 22000 }
+      { name: "WebKitty (Bad Hoist)", url: "https://arabpixel.github.io/WebKitty/", source: "ArabPixel/WebKitty", wait: 20000 },
+      { name: "GamerHackRev", url: "https://melodious-nub.github.io/GamerHackRev/all/", source: "GamerHackRev", wait: 20000 }
     ],
     "6.72": [
-      { name: "GamerHackRev", url: "https://melodious-nub.github.io/GamerHackRev/all/", source: "GamerHackRev", wait: 22000 },
-      { name: "WebKitty 6.72", url: "https://arabpixel.github.io/WebKitty/", source: "ArabPixel/WebKitty", wait: 22000 }
+      { name: "GamerHackRev", url: "https://melodious-nub.github.io/GamerHackRev/all/", source: "GamerHackRev", wait: 20000 },
+      { name: "WebKitty 6.72", url: "https://arabpixel.github.io/WebKitty/", source: "ArabPixel/WebKitty", wait: 20000 }
     ],
     "7.00-8.52": [
-      { name: "GamerHackRev", url: "https://melodious-nub.github.io/GamerHackRev/all/", source: "GamerHackRev", wait: 22000 },
-      { name: "WebKitty (PSFree+Lapse)", url: "https://arabpixel.github.io/WebKitty/", source: "ArabPixel/WebKitty", wait: 22000 },
-      { name: "GamerHack g2all", url: "https://gamerhack.github.io/g2all/", source: "GamerHack", wait: 22000 }
+      { name: "GamerHackRev", url: "https://melodious-nub.github.io/GamerHackRev/all/", source: "GamerHackRev", wait: 20000 },
+      { name: "WebKitty (PSFree+Lapse)", url: "https://arabpixel.github.io/WebKitty/", source: "ArabPixel/WebKitty", wait: 20000 },
+      { name: "GamerHack g2all", url: "https://gamerhack.github.io/g2all/", source: "GamerHack", wait: 20000 }
     ],
     "9.00-9.60": [
-      { name: "X-F1REBALL-X (Wobkot+Afterglow)", url: "https://x-f1reball-x.github.io/ps4-jb/", source: "X-F1REBALL-X", wait: 22000 },
-      { name: "WebKitty", url: "https://arabpixel.github.io/WebKitty/", source: "ArabPixel/WebKitty", wait: 22000 },
-      { name: "GamerHack 9.00", url: "https://gamerhack.github.io/900v3/", source: "GamerHack", wait: 22000 }
+      { name: "X-F1REBALL-X (Wobkot+Afterglow)", url: "https://x-f1reball-x.github.io/ps4-jb/", source: "X-F1REBALL-X", wait: 20000 },
+      { name: "WebKitty", url: "https://arabpixel.github.io/WebKitty/", source: "ArabPixel/WebKitty", wait: 20000 },
+      { name: "GamerHack 9.00", url: "https://gamerhack.github.io/900v3/", source: "GamerHack", wait: 20000 }
     ],
     "10.00-11.02": [
-      { name: "X-F1REBALL-X", url: "https://x-f1reball-x.github.io/ps4-jb/", source: "X-F1REBALL-X", wait: 22000 },
-      { name: "WebKitty (CSSFontFace+Lapse)", url: "https://arabpixel.github.io/WebKitty/", source: "ArabPixel/WebKitty", wait: 22000 },
-      { name: "GamerHackRev", url: "https://melodious-nub.github.io/GamerHackRev/all/", source: "GamerHackRev", wait: 22000 }
+      { name: "X-F1REBALL-X", url: "https://x-f1reball-x.github.io/ps4-jb/", source: "X-F1REBALL-X", wait: 20000 },
+      { name: "WebKitty (CSSFontFace+Lapse)", url: "https://arabpixel.github.io/WebKitty/", source: "ArabPixel/WebKitty", wait: 20000 },
+      { name: "GamerHackRev", url: "https://melodious-nub.github.io/GamerHackRev/all/", source: "GamerHackRev", wait: 20000 }
     ],
     "11.50-12.02": [
-      { name: "X-F1REBALL-X", url: "https://x-f1reball-x.github.io/ps4-jb/", source: "X-F1REBALL-X", wait: 22000 },
-      { name: "WebKitty (Wobkot+Lapse)", url: "https://arabpixel.github.io/WebKitty/", source: "ArabPixel/WebKitty", wait: 22000 }
+      { name: "X-F1REBALL-X", url: "https://x-f1reball-x.github.io/ps4-jb/", source: "X-F1REBALL-X", wait: 20000 },
+      { name: "WebKitty (Wobkot+Lapse)", url: "https://arabpixel.github.io/WebKitty/", source: "ArabPixel/WebKitty", wait: 20000 }
     ],
     "12.50-13.00": [
-      { name: "X-F1REBALL-X", url: "https://x-f1reball-x.github.io/ps4-jb/", source: "X-F1REBALL-X", wait: 22000 },
-      { name: "WebKitty (Slopkit+Netctrl)", url: "https://arabpixel.github.io/WebKitty/", source: "ArabPixel/WebKitty", wait: 22000 }
+      { name: "X-F1REBALL-X", url: "https://x-f1reball-x.github.io/ps4-jb/", source: "X-F1REBALL-X", wait: 20000 },
+      { name: "WebKitty (Slopkit+Netctrl)", url: "https://arabpixel.github.io/WebKitty/", source: "ArabPixel/WebKitty", wait: 20000 }
     ],
     "13.02-13.52": [
-      { name: "X-F1REBALL-X", url: "https://x-f1reball-x.github.io/ps4-jb/", source: "X-F1REBALL-X", wait: 22000 },
-      { name: "WebKitty (Slopkit+Relapse)", url: "https://arabpixel.github.io/WebKitty/", source: "ArabPixel/WebKitty", wait: 22000 }
+      { name: "X-F1REBALL-X", url: "https://x-f1reball-x.github.io/ps4-jb/", source: "X-F1REBALL-X", wait: 20000 },
+      { name: "WebKitty (Slopkit+Relapse)", url: "https://arabpixel.github.io/WebKitty/", source: "ArabPixel/WebKitty", wait: 20000 }
     ],
     "14.00-14.02": [
-      { name: "X-F1REBALL-X (Afterglow)", url: "https://x-f1reball-x.github.io/ps4-jb/", source: "X-F1REBALL-X", wait: 22000 },
-      { name: "WebKitty (Slopkit+Afterglow)", url: "https://arabpixel.github.io/WebKitty/", source: "ArabPixel/WebKitty", wait: 22000 },
-      { name: "GamerHack g2all", url: "https://gamerhack.github.io/g2all/", source: "GamerHack", wait: 22000 }
+      { name: "X-F1REBALL-X (Afterglow)", url: "https://x-f1reball-x.github.io/ps4-jb/", source: "X-F1REBALL-X", wait: 20000 },
+      { name: "WebKitty (Slopkit+Afterglow)", url: "https://arabpixel.github.io/WebKitty/", source: "ArabPixel/WebKitty", wait: 20000 },
+      { name: "GamerHack g2all", url: "https://gamerhack.github.io/g2all/", source: "GamerHack", wait: 20000 }
     ],
     "14.04": [
-      { name: "X-F1REBALL-X (SaudiDos)", url: "https://x-f1reball-x.github.io/ps4-jb/", source: "X-F1REBALL-X / SaudiDos", wait: 24000 },
-      { name: "WebKitty (Slopkit+Blackpool)", url: "https://arabpixel.github.io/WebKitty/", source: "ArabPixel/WebKitty", wait: 24000 },
-      { name: "1404hen (Hykaya_ps4)", url: "https://1350-webkit-test.vercel.app/jb.html", source: "Hykaya_ps4 / Mansour", wait: 24000 },
-      { name: "Karo Host", url: "https://kar0218.github.io/", source: "Karo Host", wait: 24000 }
+      { name: "X-F1REBALL-X (SaudiDos)", url: "https://x-f1reball-x.github.io/ps4-jb/", source: "X-F1REBALL-X / SaudiDos", wait: 22000 },
+      { name: "WebKitty (Slopkit+Blackpool)", url: "https://arabpixel.github.io/WebKitty/", source: "ArabPixel/WebKitty", wait: 22000 },
+      { name: "1404hen (Hykaya_ps4)", url: "https://1350-webkit-test.vercel.app/jb.html", source: "Hykaya_ps4 / Mansour", wait: 22000 },
+      { name: "Karo Host", url: "https://kar0218.github.io/", source: "Karo Host", wait: 22000 }
     ],
     "14.05": [
-      { name: "X-F1REBALL-X (GoldHEN v2.4b19.3)", url: "https://x-f1reball-x.github.io/ps4-jb/", source: "X-F1REBALL-X", wait: 28000 },
-      { name: "AmoSony (shehaelek)", url: "https://shehaelek-dotcom.github.io/amosony1405/", source: "AmoSony / shehaelek-dotcom", wait: 28000 },
-      { name: "WebKitty (HEN Payload Loader)", url: "https://arabpixel.github.io/WebKitty/", source: "ArabPixel/WebKitty", wait: 28000 },
-      { name: "mansoor0x/exlpo", url: "https://mansoor0x.github.io/exlpo/", source: "mansoor0x/exlpo", wait: 28000 },
-      { name: "Hykaya_ps4 (1405)", url: "https://1350-webkit-test.vercel.app/jb.html", source: "Hykaya_ps4", wait: 28000 }
+      { name: "X-F1REBALL-X (GoldHEN v2.4b19.3)", url: "https://x-f1reball-x.github.io/ps4-jb/", source: "X-F1REBALL-X", wait: 25000 },
+      { name: "AmoSony (shehaelek)", url: "https://shehaelek-dotcom.github.io/amosony1405/", source: "AmoSony / shehaelek-dotcom", wait: 25000 },
+      { name: "WebKitty (HEN Payload Loader)", url: "https://arabpixel.github.io/WebKitty/", source: "ArabPixel/WebKitty", wait: 25000 },
+      { name: "mansoor0x/exlpo", url: "https://mansoor0x.github.io/exlpo/", source: "mansoor0x/exlpo", wait: 25000 },
+      { name: "Hykaya_ps4 (1405)", url: "https://1350-webkit-test.vercel.app/jb.html", source: "Hykaya_ps4", wait: 25000 }
     ]
   };
 
+  var RETRIES_PER_CHAIN = 3;   // كم مرة يعيد على نفس السلسلة قبل الانتقال للثانية
   var currentFw = null, currentRange = null;
-  var running = false, cancelFlag = false, currentTimer = null;
+  var running = false, cancelFlag = false, timerId = null;
 
   function parseFw() {
     var ua = navigator.userAgent || "";
@@ -284,7 +286,7 @@
           '<div class="fw">' + r.label + '</div>' +
           '<div class="nm">' + r.note + '</div>' +
           '<span class="bd' + (r.stable ? "" : " beta") + '">' + (r.stable ? "مستقر" : "تجريبي") + '</span>';
-        b.onclick = function () { runCascade(r.id); };
+        b.onclick = function () { startCascade(r.id); };
         gridEl.appendChild(b);
       })(RANGES[i]);
     }
@@ -303,19 +305,21 @@
     el.scrollTop = el.scrollHeight;
   }
 
-  function stopCascade() {
-    cancelFlag = true;
-    if (currentTimer) { clearTimeout(currentTimer); currentTimer = null; }
-    running = false;
-    showStatus(
-      '<div>تم إيقاف المحاولة.</div>' +
-      '<div class="sub">أعد تشغيل الجهاز (إطفاء كامل) ثم حاول مرة ثانية.</div>'
-    );
+  function setHeader(text) {
+    var h = document.getElementById("cascadeHead");
+    if (h) h.textContent = text;
   }
-  window.stopCascade = stopCascade;
 
-  function runCascade(rangeId) {
-    if (running) { logLine("قيد التشغيل مسبقاً"); return; }
+  window.stopCascade = function () {
+    cancelFlag = true;
+    running = false;
+    if (timerId) { clearTimeout(timerId); timerId = null; }
+    setHeader("تم الإيقاف");
+    logLine("تم إيقاف المحاولات يدوياً");
+  };
+
+  function startCascade(rangeId) {
+    if (running) return;
     var chains = CHAINS[rangeId] || [];
     if (!chains.length) { showStatus('<div>لا توجد سلاسل لهذا الإصدار.</div>'); return; }
 
@@ -326,43 +330,47 @@
     bump(C.tried);
 
     showStatus(
-      '<div><b>جاري التشغيل التلقائي...</b></div>' +
-      '<div class="sub">' + rangeLabel(rangeId) + ' — ' + chains.length + ' سلاسل. لا تغلق المتصفح.</div>' +
+      '<div id="cascadeHead"><b>جاري التشغيل التلقائي...</b></div>' +
+      '<div class="sub">' + rangeLabel(rangeId) + ' — ' + chains.length + ' سلسلة × ' + RETRIES_PER_CHAIN + ' محاولات لكل واحدة.</div>' +
       '<button class="btn" onclick="stopCascade()">إيقاف</button>' +
       '<div class="log" id="exploitLog"></div>'
     );
-    logLine("بدء السلسلة التلقائية: " + chains.length + " محاولة");
+    logLine("بدء السلسلة التلقائية");
 
-    var idx = 0;
-    function next() {
+    var chainIdx = 0;
+    var attempt = 0;
+
+    function nextStep() {
       if (cancelFlag) return;
-      if (idx >= chains.length) {
-        running = false;
-        logLine("انتهت كل المحاولات بدون نجاح مؤكد.");
-        showStatus(
-          '<div>فشلت كل السلاسل المتاحة.</div>' +
-          '<div class="sub">أطفئ الجهاز إطفاءً كاملاً (30 ثانية) ثم أعد المحاولة. امسح الكاش إذا ظهرت "الذاكرة ممتلئة".</div>' +
-          '<div class="log" id="exploitLog">' + document.getElementById("exploitLog").textContent + '</div>'
-        );
+      if (chainIdx >= chains.length) {
+        // انتهت كل السلاسل — نعيد الدورة من البداية لحين ما يشتغل
+        chainIdx = 0;
+        logLine("إعادة الدورة من أول سلسلة...");
+      }
+      var chain = chains[chainIdx];
+      attempt++;
+      if (attempt > RETRIES_PER_CHAIN) {
+        chainIdx++;
+        attempt = 1;
+        nextStep();
         return;
       }
 
-      var chain = chains[idx];
-      idx++;
-      logLine("محاولة " + idx + "/" + chains.length + ": " + chain.name + " (" + chain.source + ")");
+      setHeader("محاولة " + attempt + "/" + RETRIES_PER_CHAIN + " — " + chain.name);
+      logLine("سلسلة " + (chainIdx+1) + "/" + chains.length + " | محاولة " + attempt + "/" + RETRIES_PER_CHAIN + ": " + chain.name + " [" + chain.source + "]");
 
       var frameEl = document.getElementById("legacyFrame");
-      frameEl.src = chain.url + (chain.url.indexOf("?") >= 0 ? "&" : "?") + "t=" + Date.now();
+      frameEl.src = chain.url + (chain.url.indexOf("?") >= 0 ? "&" : "?") + "t=" + Date.now() + "&a=" + attempt;
       bump(C.loaded);
 
-      currentTimer = setTimeout(function () {
+      timerId = setTimeout(function () {
         if (cancelFlag) return;
-        logLine("لم يظهر نجاح — الانتقال للسلسلة التالية");
-        next();
+        logLine("لا استجابة — إعادة المحاولة");
+        nextStep();
       }, chain.wait || 22000);
     }
 
-    next();
+    nextStep();
   }
 
   window.toggleInfo = function () {
