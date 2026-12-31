@@ -49,7 +49,7 @@
   #status .sub{color:#888;font-size:11px;margin-top:8px}
   #status .btn{display:inline-block;margin-top:12px;padding:9px 16px;border:1px solid #fff;background:#000;color:#fff;font-family:inherit;font-size:12px;font-weight:800;cursor:pointer;margin-right:6px;margin-bottom:6px}
   #status .btn:active{background:#fff;color:#000}
-  #status .log{background:#000;border:1px solid #1a1a1a;padding:10px;margin-top:12px;font-family:ui-monospace,monospace;font-size:11px;color:#8a7aa8;max-height:200px;overflow-y:auto;white-space:pre-wrap;direction:ltr;text-align:left}
+  #status .log{background:#000;border:1px solid #1a1a1a;padding:10px;margin-top:12px;font-family:ui-monospace,monospace;font-size:11px;color:#8a7aa8;max-height:220px;overflow-y:auto;white-space:pre-wrap;direction:ltr;text-align:left}
   iframe.hidden-frame{position:fixed;width:1px;height:1px;left:-9999px;top:-9999px;opacity:0;pointer-events:none;border:0}
   .foot{text-align:center;margin-top:40px;padding-top:22px;border-top:1px solid #1a1a1a;color:#666;font-size:12px}
   .foot b{display:block;color:#fff;letter-spacing:2px;margin-bottom:6px}
@@ -89,7 +89,7 @@
 
   <div class="warn-box">
     <b>⚠️ إذا توقف التهكير بعد ما كان شغال:</b><br>
-    متصفح PS4 يخزن كل هوست في نفس الكاش. افتح <b>OPTIONS → Settings → Clear Cache & Cookies</b> ثم أعد تشغيل الجهاز (إطفاء كامل). هذا يحل التعارض مع المواقع الثانية.
+    متصفح PS4 يخزن كل هوست في نفس الكاش. افتح <b>OPTIONS → Settings → Clear Cache & Cookies</b> ثم أعد تشغيل الجهاز (إطفاء كامل).
     <br><br>
     <button class="info-btn" style="margin:8px 0 0" onclick="clearCacheHelp()">كيف أمسح الكاش؟</button>
   </div>
@@ -98,24 +98,19 @@
     <div><b>طريقة الاستخدام:</b></div>
     <div>1. افتح الرابط من متصفح PS4.</div>
     <div>2. انتظر التشيكر يكتشف إصدارك.</div>
-    <div>3. اضغط بطاقة إصدارك — يختار السلسلة المناسبة تلقائياً.</div>
+    <div>3. اضغط بطاقة إصدارك — التطبيق يجرب كل السلاسل تلقائياً.</div>
     <div>4. انتظر — لا تغلق المتصفح.</div>
-    <div class="sub">إذا فشلت سلسلة، جرّب زر "سلسلة بديلة" اللي يطلع تحت.</div>
 
     <div style="margin-top:12px"><b>14.05 (تجريبي):</b></div>
     <div>• GoldHEN v2.4b19.3 — قد يحتاج عدة محاولات.</div>
     <div>• إذا طفى الجهاز فجأة = طبيعي، أعد تشغيله وحاول.</div>
     <div>• إذا ظهرت "الذاكرة ممتلئة": امسح كاش المتصفح وأعد المحاولة.</div>
-    <div>• أول تشغيل لازم يكون أونلاين عشان الكاش، بعدها أوفلاين أسرع (7-9 ثواني).</div>
-    <div>• PS4 Pro على 14.04 غير مدعوم حالياً (توقف DMEM).</div>
-
-    <div style="margin-top:12px"><b>14.04:</b></div>
-    <div>• SaudiDos 1404hen + GoldHEN v2.4b19 — محاولة واحدة لكل إقلاع.</div>
+    <div>• أول تشغيل لازم يكون أونلاين، بعدها أوفلاين أسرع.</div>
 
     <div style="margin-top:12px"><b>ملاحظات عامة:</b></div>
     <div>• لا تحدّث إذا كان إصدارك مدعوم.</div>
     <div>• عطّل التحديثات التلقائية.</div>
-    <div>• لا تستخدم أكثر من محاولة بدون إعادة تشغيل كاملة إذا فشل.</div>
+    <div>• محاولة واحدة لكل إقلاع بعد أي فشل.</div>
   </div>
 
   <div class="title">اختر إصدارك</div>
@@ -182,70 +177,71 @@
 
   var CHAINS = {
     "4.50-5.07": [
-      { name: "WebKitty (BPF Double Free)", url: "https://arabpixel.github.io/WebKitty/", source: "ArabPixel/WebKitty", type: "iframe", stable: true },
-      { name: "GamerHackRev", url: "https://melodious-nub.github.io/GamerHackRev/all/", source: "GamerHackRev", type: "iframe", stable: true }
+      { name: "WebKitty (BPF Double Free)", url: "https://arabpixel.github.io/WebKitty/", source: "ArabPixel/WebKitty", wait: 22000 },
+      { name: "GamerHackRev", url: "https://melodious-nub.github.io/GamerHackRev/all/", source: "GamerHackRev", wait: 22000 }
     ],
     "5.05": [
-      { name: "GamerHackRev", url: "https://melodious-nub.github.io/GamerHackRev/all/", source: "GamerHackRev", type: "iframe", stable: true },
-      { name: "WebKitty", url: "https://arabpixel.github.io/WebKitty/", source: "ArabPixel/WebKitty", type: "iframe", stable: true },
-      { name: "GamerHack 5.05", url: "https://gamerhack.github.io/505/", source: "GamerHack", type: "iframe", stable: true }
+      { name: "GamerHackRev", url: "https://melodious-nub.github.io/GamerHackRev/all/", source: "GamerHackRev", wait: 22000 },
+      { name: "WebKitty", url: "https://arabpixel.github.io/WebKitty/", source: "ArabPixel/WebKitty", wait: 22000 },
+      { name: "GamerHack 5.05", url: "https://gamerhack.github.io/505/", source: "GamerHack", wait: 22000 }
     ],
     "6.70-6.72": [
-      { name: "WebKitty (Bad Hoist)", url: "https://arabpixel.github.io/WebKitty/", source: "ArabPixel/WebKitty", type: "iframe", stable: true },
-      { name: "GamerHackRev", url: "https://melodious-nub.github.io/GamerHackRev/all/", source: "GamerHackRev", type: "iframe", stable: true }
+      { name: "WebKitty (Bad Hoist)", url: "https://arabpixel.github.io/WebKitty/", source: "ArabPixel/WebKitty", wait: 22000 },
+      { name: "GamerHackRev", url: "https://melodious-nub.github.io/GamerHackRev/all/", source: "GamerHackRev", wait: 22000 }
     ],
     "6.72": [
-      { name: "GamerHackRev", url: "https://melodious-nub.github.io/GamerHackRev/all/", source: "GamerHackRev", type: "iframe", stable: true },
-      { name: "WebKitty 6.72", url: "https://arabpixel.github.io/WebKitty/", source: "ArabPixel/WebKitty", type: "iframe", stable: true }
+      { name: "GamerHackRev", url: "https://melodious-nub.github.io/GamerHackRev/all/", source: "GamerHackRev", wait: 22000 },
+      { name: "WebKitty 6.72", url: "https://arabpixel.github.io/WebKitty/", source: "ArabPixel/WebKitty", wait: 22000 }
     ],
     "7.00-8.52": [
-      { name: "GamerHackRev", url: "https://melodious-nub.github.io/GamerHackRev/all/", source: "GamerHackRev", type: "iframe", stable: true },
-      { name: "WebKitty (PSFree+Lapse)", url: "https://arabpixel.github.io/WebKitty/", source: "ArabPixel/WebKitty", type: "iframe", stable: true },
-      { name: "GamerHack g2all", url: "https://gamerhack.github.io/g2all/", source: "GamerHack", type: "iframe", stable: true }
+      { name: "GamerHackRev", url: "https://melodious-nub.github.io/GamerHackRev/all/", source: "GamerHackRev", wait: 22000 },
+      { name: "WebKitty (PSFree+Lapse)", url: "https://arabpixel.github.io/WebKitty/", source: "ArabPixel/WebKitty", wait: 22000 },
+      { name: "GamerHack g2all", url: "https://gamerhack.github.io/g2all/", source: "GamerHack", wait: 22000 }
     ],
     "9.00-9.60": [
-      { name: "X-F1REBALL-X (Wobkot+Afterglow)", url: "https://x-f1reball-x.github.io/ps4-jb/", source: "X-F1REBALL-X", type: "iframe", stable: true },
-      { name: "WebKitty", url: "https://arabpixel.github.io/WebKitty/", source: "ArabPixel/WebKitty", type: "iframe", stable: true },
-      { name: "GamerHack 9.00", url: "https://gamerhack.github.io/900v3/", source: "GamerHack", type: "iframe", stable: true }
+      { name: "X-F1REBALL-X (Wobkot+Afterglow)", url: "https://x-f1reball-x.github.io/ps4-jb/", source: "X-F1REBALL-X", wait: 22000 },
+      { name: "WebKitty", url: "https://arabpixel.github.io/WebKitty/", source: "ArabPixel/WebKitty", wait: 22000 },
+      { name: "GamerHack 9.00", url: "https://gamerhack.github.io/900v3/", source: "GamerHack", wait: 22000 }
     ],
     "10.00-11.02": [
-      { name: "X-F1REBALL-X", url: "https://x-f1reball-x.github.io/ps4-jb/", source: "X-F1REBALL-X", type: "iframe", stable: true },
-      { name: "WebKitty (CSSFontFace+Lapse)", url: "https://arabpixel.github.io/WebKitty/", source: "ArabPixel/WebKitty", type: "iframe", stable: true },
-      { name: "GamerHackRev", url: "https://melodious-nub.github.io/GamerHackRev/all/", source: "GamerHackRev", type: "iframe", stable: true }
+      { name: "X-F1REBALL-X", url: "https://x-f1reball-x.github.io/ps4-jb/", source: "X-F1REBALL-X", wait: 22000 },
+      { name: "WebKitty (CSSFontFace+Lapse)", url: "https://arabpixel.github.io/WebKitty/", source: "ArabPixel/WebKitty", wait: 22000 },
+      { name: "GamerHackRev", url: "https://melodious-nub.github.io/GamerHackRev/all/", source: "GamerHackRev", wait: 22000 }
     ],
     "11.50-12.02": [
-      { name: "X-F1REBALL-X", url: "https://x-f1reball-x.github.io/ps4-jb/", source: "X-F1REBALL-X", type: "iframe", stable: true },
-      { name: "WebKitty (Wobkot+Lapse)", url: "https://arabpixel.github.io/WebKitty/", source: "ArabPixel/WebKitty", type: "iframe", stable: true }
+      { name: "X-F1REBALL-X", url: "https://x-f1reball-x.github.io/ps4-jb/", source: "X-F1REBALL-X", wait: 22000 },
+      { name: "WebKitty (Wobkot+Lapse)", url: "https://arabpixel.github.io/WebKitty/", source: "ArabPixel/WebKitty", wait: 22000 }
     ],
     "12.50-13.00": [
-      { name: "X-F1REBALL-X", url: "https://x-f1reball-x.github.io/ps4-jb/", source: "X-F1REBALL-X", type: "iframe", stable: true },
-      { name: "WebKitty (Slopkit+Netctrl)", url: "https://arabpixel.github.io/WebKitty/", source: "ArabPixel/WebKitty", type: "iframe", stable: true }
+      { name: "X-F1REBALL-X", url: "https://x-f1reball-x.github.io/ps4-jb/", source: "X-F1REBALL-X", wait: 22000 },
+      { name: "WebKitty (Slopkit+Netctrl)", url: "https://arabpixel.github.io/WebKitty/", source: "ArabPixel/WebKitty", wait: 22000 }
     ],
     "13.02-13.52": [
-      { name: "X-F1REBALL-X", url: "https://x-f1reball-x.github.io/ps4-jb/", source: "X-F1REBALL-X", type: "iframe", stable: true },
-      { name: "WebKitty (Slopkit+Relapse)", url: "https://arabpixel.github.io/WebKitty/", source: "ArabPixel/WebKitty", type: "iframe", stable: true }
+      { name: "X-F1REBALL-X", url: "https://x-f1reball-x.github.io/ps4-jb/", source: "X-F1REBALL-X", wait: 22000 },
+      { name: "WebKitty (Slopkit+Relapse)", url: "https://arabpixel.github.io/WebKitty/", source: "ArabPixel/WebKitty", wait: 22000 }
     ],
     "14.00-14.02": [
-      { name: "X-F1REBALL-X (Afterglow)", url: "https://x-f1reball-x.github.io/ps4-jb/", source: "X-F1REBALL-X", type: "iframe", stable: true },
-      { name: "WebKitty (Slopkit+Afterglow)", url: "https://arabpixel.github.io/WebKitty/", source: "ArabPixel/WebKitty", type: "iframe", stable: true },
-      { name: "GamerHack g2all", url: "https://gamerhack.github.io/g2all/", source: "GamerHack", type: "iframe", stable: true }
+      { name: "X-F1REBALL-X (Afterglow)", url: "https://x-f1reball-x.github.io/ps4-jb/", source: "X-F1REBALL-X", wait: 22000 },
+      { name: "WebKitty (Slopkit+Afterglow)", url: "https://arabpixel.github.io/WebKitty/", source: "ArabPixel/WebKitty", wait: 22000 },
+      { name: "GamerHack g2all", url: "https://gamerhack.github.io/g2all/", source: "GamerHack", wait: 22000 }
     ],
     "14.04": [
-      { name: "X-F1REBALL-X (SaudiDos)", url: "https://x-f1reball-x.github.io/ps4-jb/", source: "X-F1REBALL-X / SaudiDos", type: "iframe", stable: true },
-      { name: "WebKitty (Slopkit+Blackpool)", url: "https://arabpixel.github.io/WebKitty/", source: "ArabPixel/WebKitty", type: "iframe", stable: true },
-      { name: "1404hen (Hykaya_ps4)", url: "https://1350-webkit-test.vercel.app/jb.html", source: "Hykaya_ps4 / Mansour", type: "iframe", stable: true },
-      { name: "Karo Host", url: "https://kar0218.github.io/", source: "Karo Host", type: "iframe", stable: true }
+      { name: "X-F1REBALL-X (SaudiDos)", url: "https://x-f1reball-x.github.io/ps4-jb/", source: "X-F1REBALL-X / SaudiDos", wait: 24000 },
+      { name: "WebKitty (Slopkit+Blackpool)", url: "https://arabpixel.github.io/WebKitty/", source: "ArabPixel/WebKitty", wait: 24000 },
+      { name: "1404hen (Hykaya_ps4)", url: "https://1350-webkit-test.vercel.app/jb.html", source: "Hykaya_ps4 / Mansour", wait: 24000 },
+      { name: "Karo Host", url: "https://kar0218.github.io/", source: "Karo Host", wait: 24000 }
     ],
     "14.05": [
-      { name: "X-F1REBALL-X (GoldHEN v2.4b19.3)", url: "https://x-f1reball-x.github.io/ps4-jb/", source: "X-F1REBALL-X", type: "iframe", stable: false },
-      { name: "AmoSony (shehaelek)", url: "https://shehaelek-dotcom.github.io/amosony1405/", source: "AmoSony / shehaelek-dotcom", type: "iframe", stable: false },
-      { name: "WebKitty (HEN Payload Loader)", url: "https://arabpixel.github.io/WebKitty/", source: "ArabPixel/WebKitty", type: "iframe", stable: false },
-      { name: "mansoor0x/exlpo", url: "https://mansoor0x.github.io/exlpo/", source: "mansoor0x/exlpo", type: "iframe", stable: false },
-      { name: "Hykaya_ps4 (1405)", url: "https://1350-webkit-test.vercel.app/jb.html", source: "Hykaya_ps4", type: "iframe", stable: false }
+      { name: "X-F1REBALL-X (GoldHEN v2.4b19.3)", url: "https://x-f1reball-x.github.io/ps4-jb/", source: "X-F1REBALL-X", wait: 28000 },
+      { name: "AmoSony (shehaelek)", url: "https://shehaelek-dotcom.github.io/amosony1405/", source: "AmoSony / shehaelek-dotcom", wait: 28000 },
+      { name: "WebKitty (HEN Payload Loader)", url: "https://arabpixel.github.io/WebKitty/", source: "ArabPixel/WebKitty", wait: 28000 },
+      { name: "mansoor0x/exlpo", url: "https://mansoor0x.github.io/exlpo/", source: "mansoor0x/exlpo", wait: 28000 },
+      { name: "Hykaya_ps4 (1405)", url: "https://1350-webkit-test.vercel.app/jb.html", source: "Hykaya_ps4", wait: 28000 }
     ]
   };
 
-  var currentFw = null, currentRange = null, currentChainIdx = 0;
+  var currentFw = null, currentRange = null;
+  var running = false, cancelFlag = false, currentTimer = null;
 
   function parseFw() {
     var ua = navigator.userAgent || "";
@@ -288,7 +284,7 @@
           '<div class="fw">' + r.label + '</div>' +
           '<div class="nm">' + r.note + '</div>' +
           '<span class="bd' + (r.stable ? "" : " beta") + '">' + (r.stable ? "مستقر" : "تجريبي") + '</span>';
-        b.onclick = function () { run(r.id); };
+        b.onclick = function () { runCascade(r.id); };
         gridEl.appendChild(b);
       })(RANGES[i]);
     }
@@ -300,90 +296,73 @@
     s.innerHTML = html;
   }
 
-  function checkUrl(url, cb) {
-    var done = false;
-    function finish(ok) { if (done) return; done = true; cb(ok); }
-    try {
-      fetch(url, { method: "HEAD", cache: "no-store" })
-        .then(function (r) { finish(r && r.ok); })
-        .catch(function () {
-          fetch(url, { method: "GET", cache: "no-store", headers: { "Range": "bytes=0-0" } })
-            .then(function (r) { finish(r && (r.ok || r.status === 206)); })
-            .catch(function () { finish(false); });
-        });
-    } catch (e) { finish(false); }
+  function logLine(text) {
+    var el = document.getElementById("exploitLog");
+    if (!el) return;
+    el.textContent += "[" + new Date().toLocaleTimeString() + "] " + text + "\n";
+    el.scrollTop = el.scrollHeight;
   }
 
-  function runChain(chain, rangeId) {
-    var frameEl = document.getElementById("legacyFrame");
-    var logHtml = '<div class="log" id="exploitLog">[' + new Date().toLocaleTimeString() + '] بدء تشغيل: ' + chain.name + '\nالمصدر: ' + chain.source + '\n</div>';
-
-    showStatus('<div>جاري تشغيل: ' + chain.name + '</div><div class="sub">المصدر: ' + chain.source + '</div>' + logHtml);
-
-    frameEl.onload = function () {
-      bump(C.loaded);
-      showStatus(
-        '<div>تم تحميل: ' + chain.name + '</div>' +
-        '<div class="sub">المصدر: ' + chain.source + '</div>' +
-        '<div class="sub">إذا لم يبدأ التهكير، جرّب البديل.</div>' +
-        altButtons(rangeId)
-      );
-    };
-    frameEl.src = chain.url + (chain.url.indexOf("?") >= 0 ? "&" : "?") + "t=" + Date.now();
-
-    setTimeout(function () {
-      var logEl = document.getElementById("exploitLog");
-      if (logEl) logEl.textContent += '[' + new Date().toLocaleTimeString() + '] في انتظار الاستغلال...\n';
-    }, 5000);
-
-    setTimeout(function () {
-      var logEl = document.getElementById("exploitLog");
-      if (logEl) logEl.textContent += '[' + new Date().toLocaleTimeString() + '] إذا لم يظهر أي شيء، قد يكون الجهاز قد أطفأ. أعد التشغيل وحاول.\n';
-    }, 20000);
+  function stopCascade() {
+    cancelFlag = true;
+    if (currentTimer) { clearTimeout(currentTimer); currentTimer = null; }
+    running = false;
+    showStatus(
+      '<div>تم إيقاف المحاولة.</div>' +
+      '<div class="sub">أعد تشغيل الجهاز (إطفاء كامل) ثم حاول مرة ثانية.</div>'
+    );
   }
+  window.stopCascade = stopCascade;
 
-  function altButtons(rangeId) {
+  function runCascade(rangeId) {
+    if (running) { logLine("قيد التشغيل مسبقاً"); return; }
     var chains = CHAINS[rangeId] || [];
-    var html = "";
-    for (var i=0;i<chains.length;i++) {
-      if (i === currentChainIdx) continue;
-      html += '<button class="btn" onclick="runAlt(\'' + rangeId + '\',' + i + ')">' + chains[i].name + ' <span style="font-size:9px;opacity:0.7">(' + chains[i].source + ')</span></button>';
-    }
-    return html;
-  }
+    if (!chains.length) { showStatus('<div>لا توجد سلاسل لهذا الإصدار.</div>'); return; }
 
-  window.runAlt = function (rangeId, idx) {
-    currentChainIdx = idx;
-    var chains = CHAINS[rangeId] || [];
-    if (chains[idx]) runChain(chains[idx], rangeId);
-  };
-
-  function run(rangeId) {
-    var r = getRange(rangeId);
-    if (!r) return;
+    running = true;
+    cancelFlag = false;
     currentRange = rangeId;
-    currentChainIdx = 0;
     buildGrid();
     bump(C.tried);
 
-    var chains = CHAINS[rangeId] || [];
-    if (!chains.length) {
-      showStatus('<div>لا توجد سلسلة مسجلة لهذا الإصدار.</div>');
-      return;
-    }
+    showStatus(
+      '<div><b>جاري التشغيل التلقائي...</b></div>' +
+      '<div class="sub">' + rangeLabel(rangeId) + ' — ' + chains.length + ' سلاسل. لا تغلق المتصفح.</div>' +
+      '<button class="btn" onclick="stopCascade()">إيقاف</button>' +
+      '<div class="log" id="exploitLog"></div>'
+    );
+    logLine("بدء السلسلة التلقائية: " + chains.length + " محاولة");
 
-    showStatus('<div>فحص السلسلة الأساسية...</div><div class="sub">' + chains[0].name + ' (المصدر: ' + chains[0].source + ')</div>');
-
-    checkUrl(chains[0].url, function (ok) {
-      if (!ok) {
+    var idx = 0;
+    function next() {
+      if (cancelFlag) return;
+      if (idx >= chains.length) {
+        running = false;
+        logLine("انتهت كل المحاولات بدون نجاح مؤكد.");
         showStatus(
-          '<div>السلسلة الأساسية غير متاحة: ' + chains[0].name + '</div>' +
-          '<div class="sub">جرّب سلسلة بديلة:</div>' + altButtons(rangeId)
+          '<div>فشلت كل السلاسل المتاحة.</div>' +
+          '<div class="sub">أطفئ الجهاز إطفاءً كاملاً (30 ثانية) ثم أعد المحاولة. امسح الكاش إذا ظهرت "الذاكرة ممتلئة".</div>' +
+          '<div class="log" id="exploitLog">' + document.getElementById("exploitLog").textContent + '</div>'
         );
         return;
       }
-      runChain(chains[0], rangeId);
-    });
+
+      var chain = chains[idx];
+      idx++;
+      logLine("محاولة " + idx + "/" + chains.length + ": " + chain.name + " (" + chain.source + ")");
+
+      var frameEl = document.getElementById("legacyFrame");
+      frameEl.src = chain.url + (chain.url.indexOf("?") >= 0 ? "&" : "?") + "t=" + Date.now();
+      bump(C.loaded);
+
+      currentTimer = setTimeout(function () {
+        if (cancelFlag) return;
+        logLine("لم يظهر نجاح — الانتقال للسلسلة التالية");
+        next();
+      }, chain.wait || 22000);
+    }
+
+    next();
   }
 
   window.toggleInfo = function () {
@@ -400,8 +379,7 @@
       '3. اقفل المتصفح.<br>' +
       '4. أطفئ الجهاز إطفاءً كاملاً (Power → Turn Off PS4) — مو Rest Mode.<br>' +
       '5. شغّل الجهاز وافتح الرابط من جديد.' +
-      '</div>' +
-      '<div class="sub" style="margin-top:8px">إذا استمرت المشكلة: Settings → Application Saved Data Management → Saved Data in System Storage → Delete → Web Browser.</div>'
+      '</div>'
     );
   };
 
@@ -427,7 +405,7 @@
       fwsEl.textContent =
         "الإصدار المناسب: " + rangeLabel(currentRange) +
         " — " + (rangeStable(currentRange) ? "مستقر" : "تجريبي") +
-        " (" + chains.length + " سلسلة متاحة)";
+        " (" + chains.length + " سلسلة)";
     } else {
       fwsEl.textContent = "الإصدار غير مدعوم حالياً.";
     }
